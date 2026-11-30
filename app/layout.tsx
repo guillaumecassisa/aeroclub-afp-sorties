@@ -1,3 +1,4 @@
+import { SHOP_ENABLED } from "@/lib/features";
 import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -94,7 +95,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <NavLink href="/preparer-son-vol">Préparer son vol</NavLink>
                 <NavLink href="/flotte">Flotte</NavLink>
                 <NavLink href="/bar" exact>Bar</NavLink>
-                <NavLink href="/shop" exact>Le shop</NavLink>
+                {SHOP_ENABLED && <NavLink href="/shop" exact>Le shop</NavLink>}
                 <NavLink href="/annuaire">Annuaire</NavLink>
                 <NavLink href="/bons-plans">Bons plans</NavLink>
                 <NavLink href="/shareflight">Shareflight</NavLink>

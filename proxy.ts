@@ -1,3 +1,4 @@
+import { SHOP_ENABLED } from "@/lib/features";
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
@@ -11,6 +12,9 @@ const SETUP_PAGE = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><
 <p style="color:#5f6b7d;line-height:1.5">La base de données du club n'est pas encore branchée. Revenez très bientôt.</p></div></body></html>`;
 
 export async function proxy(request: NextRequest) {
+  // Shop en pause : toutes ses pages renvoient vers l'accueil
+  if (!SHOP_ENABLED && (request.nextUrl.pathname === "/shop" || request.nextUrl.pathname.startsWith("/shop/")))
+    return NextResponse.redirect(new URL("/", request.url));
   // Ancienne adresse du site : redirection permanente vers l'adresse du club (même page)
   const site = process.env.NEXT_PUBLIC_SITE_URL;
   if (site && request.headers.get("host") === "aeroclub-afp-sorties.vercel.app") {

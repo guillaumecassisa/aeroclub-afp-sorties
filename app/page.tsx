@@ -1,3 +1,4 @@
+import { SHOP_ENABLED } from "@/lib/features";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getCurrentProfile, canOrganize } from "@/lib/auth";
@@ -344,7 +345,7 @@ export default async function Page({
             { href: "/sorties", icon: "📅", label: "Événements", sub: "Sorties, activités & inscriptions" },
             { href: "/annuaire", icon: "👤", label: "Annuaire", sub: "Trombinoscope & contacts" },
             { href: "/bons-plans", icon: "💡", label: "Bons plans", sub: "Infos terrains" },
-            { href: "/shop", icon: "🛍️", label: "Le shop", sub: "Vêtements & accessoires" },
+            ...(SHOP_ENABLED ? [{ href: "/shop", icon: "🛍️", label: "Le shop", sub: "Vêtements & accessoires" }] : []),
             { href: "/preparer-son-vol", icon: "🗺️", label: "Préparer son vol", sub: "Météo, NOTAM, outils" },
             { href: "/flotte", icon: "✈️", label: "Flotte", sub: "Avions & disponibilités" },
             { href: "/centrage", icon: "⚖️", label: "Centrage", sub: "Masse & centrage" },
