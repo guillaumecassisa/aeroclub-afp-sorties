@@ -308,3 +308,22 @@ export async function notifyNewSignup(fullName: string, email: string) {
     },
   ]);
 }
+
+/** Nouvelle suggestion d'amélioration : l'adresse ADMIN_NOTIFY_EMAIL est prévenue (si elle est renseignée) */
+export async function notifySuggestion(fullName: string, category: string, message: string, page: string | null) {
+  const to = process.env.ADMIN_NOTIFY_EMAIL?.trim();
+  if (!to) return;
+  await sendAll([
+    {
+      to,
+      subject: `Nouvelle suggestion de ${fullName}`,
+      text: [
+        `${fullName} a envoyé une suggestion (${category})${page ? ` depuis la page ${page}` : ""} :`,
+        "",
+        message,
+        "",
+        `Toutes les suggestions : ${SITE_URL ? `${SITE_URL}/gestion/suggestions` : "Gestion → Boîte à idées"}`,
+      ].join("\n"),
+    },
+  ]);
+}

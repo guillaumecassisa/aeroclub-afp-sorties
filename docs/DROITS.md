@@ -33,6 +33,7 @@ Un compte créé reste « en attente » et ne voit rien du site tant qu'un admin
 | Consulter l'annuaire des membres | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Valider un nouveau compte | — | — | — | — | — | ✓ |
 | Attribuer ou retirer une fonction | — | — | — | — | — | ✓ (pas ses propres droits admin) |
+| Lire et traiter les suggestions de tous les membres (Gestion → Boîte à idées) | — | — | — | — | — | ✓ |
 | Effacer les données d'un membre (RGPD) | — | — | — | — | — | ✓ (pas son propre compte) |
 | Informations du club, liens utiles | — | — | — | — | — | ✓ |
 | Journal des modifications, sauvegarde | — | — | — | — | — | ✓ |
@@ -81,6 +82,7 @@ Sortie avion : un membre non lâché sur le type d'avion n'y est placé que si u
 | Voir la flotte et les documents des avions | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Masse et centrage, performances, préparer son vol | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Tenir son carnet de vol (vols, report d'heures, export Excel) — personne d'autre ne le voit, pas même un admin | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Envoyer une suggestion au bureau (bouton « Une idée ? ») et revoir les siennes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Ajouter, modifier, supprimer un document d'avion | — | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Flotte (maintenance) : avions, disponibilité | — | — | — | ✓ | — | ✓ |
 | Modifier les données de masse et centrage d'un avion | — | — | — | ✓ | — | ✓ |

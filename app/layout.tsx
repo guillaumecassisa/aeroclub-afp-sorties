@@ -1,4 +1,5 @@
 import { SHOP_ENABLED } from "@/lib/features";
+import { SuggestionButton } from "@/components/SuggestionButton";
 import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -106,6 +107,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <div className="af-stripe" />
         </header>
         <main className="mx-auto max-w-6xl px-4 py-6 pb-10">{children}</main>
+        {approved && <SuggestionButton />}
         <footer className="border-t border-line print:hidden">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-5 text-xs text-muted">
             <span>© {new Date().getFullYear()} {CLUB_NAME}</span>

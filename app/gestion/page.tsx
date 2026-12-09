@@ -26,12 +26,15 @@ export default async function Page() {
       if (p.role === "pending") pending++;
       if (p.deletion_requested_at) deletions++;
     }
+    const { count } = await supabase.from("suggestions").select("id", { count: "exact", head: true }).eq("status", "nouvelle");
+    const newSuggestions = count ?? 0;
     tiles.push({
       section: "Membres et club",
       items: [
         { href: "/droits", icon: "👥", title: "Membres et droits", text: "Valider les comptes, attribuer les fonctions, demandes RGPD.", badge: pending + deletions },
         { href: "/infos-club", icon: "🏛️", title: "Informations du club", text: "Nom, adresse, directeur de publication : mentions légales." },
         { href: "/liens", icon: "🔗", title: "Liens utiles", text: "Liens affichés dans « Préparer son vol »." },
+        { href: "/gestion/suggestions", icon: "💡", title: "Boîte à idées", text: "Suggestions d'amélioration envoyées par les membres.", badge: newSuggestions },
         { href: "/journal", icon: "📜", title: "Journal des modifications", text: "Qui a changé quoi, et quand." },
         { href: "/sauvegarde", icon: "💾", title: "Sauvegarde", text: "Télécharger une copie complète des données." },
       ],
