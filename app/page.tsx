@@ -186,8 +186,22 @@ export default async function Page({
             <ul className="space-y-3">
               {annonces.map((a: { id: string; title: string; body: string | null; important: boolean; expires_at: string | null }) => (
                 <li key={a.id} className={`rounded-xl p-3 text-sm ${a.important ? "bg-wait-soft" : "bg-paper"}`}>
-                  <p className="font-semibold text-ink">{a.important && "⚠️ "}{a.title}</p>
-                  {a.body && <p className="mt-1 whitespace-pre-wrap text-muted">{a.body}</p>}
+                  {a.body ? (
+                    // Annonce repliée : titre et premières lignes ; un clic déroule la suite
+                    <details className="group">
+                      <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                        <p className="flex items-start justify-between gap-3 font-semibold text-ink">
+                          <span>{a.important && "⚠️ "}{a.title}</span>
+                          <span className="shrink-0 text-xs font-medium text-sky-600 group-open:hidden">Lire la suite ▾</span>
+                          <span className="hidden shrink-0 text-xs font-medium text-sky-600 group-open:inline">Réduire ▴</span>
+                        </p>
+                        <p className="mt-1 line-clamp-2 text-muted group-open:hidden">{a.body.replace(/\s+/g, " ")}</p>
+                      </summary>
+                      <p className="mt-1 whitespace-pre-wrap text-muted">{a.body}</p>
+                    </details>
+                  ) : (
+                    <p className="font-semibold text-ink">{a.important && "⚠️ "}{a.title}</p>
+                  )}
                   {canOrganize(profile) && (
                     <form action={deleteAnnouncement.bind(null, a.id)} className="mt-1">
                       <SubmitButton className="text-xs text-danger hover:underline" pending="…" confirm="Supprimer cette annonce ?">
