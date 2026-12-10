@@ -5,6 +5,8 @@ import { createClient } from "@/lib/supabase/server";
 import { Banner, StatusPill } from "@/components/Banner";
 import { formatWhen, dayBadge } from "@/lib/dates";
 import type { OutingSummary } from "@/lib/types";
+import { SubmitButton } from "@/components/ui";
+import { deleteOuting } from "./actions";
 
 export const metadata: Metadata = { title: "Événements" };
 export const dynamic = "force-dynamic";
@@ -34,6 +36,7 @@ export default async function Page({
   const past = [...cancelled, ...((pastRaw ?? []) as OutingSummary[])].slice(0, 30);
 
   const organizer = canOrganize(me);
+  const admin = me.role === "admin";
 
   return (
     <>
@@ -93,7 +96,7 @@ export default async function Page({
           <h2 className="mb-3 text-sm font-semibold tracking-wide text-muted uppercase">Passés / annulés</h2>
           <div className="space-y-3">
             {past.map((o) => (
-              <OutingCard key={o.id} outing={o} muted />
+              <OutingCard key={o.id} outing={o} muted deletable={admin} />
             ))}
           </div>
         </section>
@@ -109,7 +112,26 @@ function places(o: OutingSummary) {
   return `${left} place${left > 1 ? "s" : ""} libre${left > 1 ? "s" : ""} sur ${o.total_capacity}`;
 }
 
-function OutingCard({ outing: o, muted }: { outing: OutingSummary; muted?: boolean }) {
+function OutingCard({ outing: o, muted, deletable }: { outing: OutingSummary; muted?: boolean; deletable?: boolean }) {
+  const card = <OutingLink outing={o} muted={muted} />;
+  if (!deletable) return card;
+  return (
+    <div className="relative">
+      {card}
+      <form action={deleteOuting.bind(null, o.id)} className="absolute right-4 bottom-3">
+        <SubmitButton
+          className="rounded-md px-2 py-1 text-xs font-medium text-danger hover:bg-danger-soft"
+          pending="…"
+          confirm={`Supprimer définitivement « ${o.title} » ? Les inscriptions seront effacées. Cette action est irréversible.`}
+        >
+          🗑 Supprimer
+        </SubmitButton>
+      </form>
+    </div>
+  );
+}
+
+function OutingLink({ outing: o, muted }: { outing: OutingSummary; muted?: boolean }) {
   const badge = dayBadge(o.departure_at);
   const icon = KIND_ICON[o.kind ?? "vol"] ?? "✈️";
   const cancelled = o.status === "cancelled";

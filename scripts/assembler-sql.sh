@@ -57,6 +57,7 @@ migration-46-carnet-simulateur.sql
 migration-47-carnet-licence.sql
 migration-48-reservoirs-ailes.sql
 migration-49-suggestions.sql
+migration-50-supprimer-evenement.sql
 "
 LAST=$(echo "$MIGRATIONS" | grep . | tail -1 | sed 's/migration-\([0-9]*\).*/\1/')
 

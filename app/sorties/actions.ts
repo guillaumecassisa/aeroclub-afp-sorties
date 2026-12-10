@@ -384,3 +384,20 @@ export async function placeWaitlisted(outingId: string, registrationId: string, 
   if (info && change) await notifySeatChanges([change], info);
   back(outingId, "ok", `${change?.full_name ?? "La personne"} est placée dans l'avion${change ? " et prévenue par email" : ""}.`);
 }
+
+/** Administrateur : suppression définitive d'un événement passé ou annulé */
+export async function deleteOuting(outingId: string) {
+  const me = await requireMember();
+  if (me.role !== "admin") redirect(`/sorties?erreur=${encodeURIComponent("Seul un administrateur peut supprimer un événement.")}`);
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("delete_outing", { p_id: outingId });
+  revalidatePath("/");
+  revalidatePath("/sorties");
+  if (error) {
+    const msg = /delete_outing/.test(error.message)
+      ? "La suppression n'est pas encore installée dans la base : exécutez la mise à jour n°50 dans Supabase."
+      : error.message;
+    redirect(`/sorties?erreur=${encodeURIComponent(msg)}`);
+  }
+  redirect(`/sorties?ok=${encodeURIComponent("Événement supprimé.")}`);
+}

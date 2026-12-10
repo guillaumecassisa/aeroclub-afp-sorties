@@ -34,6 +34,7 @@ Un compte créé reste « en attente » et ne voit rien du site tant qu'un admin
 | Valider un nouveau compte | — | — | — | — | — | ✓ |
 | Attribuer ou retirer une fonction | — | — | — | — | — | ✓ (pas ses propres droits admin) |
 | Lire et traiter les suggestions de tous les membres (Gestion → Boîte à idées) | — | — | — | — | — | ✓ |
+| Supprimer définitivement un événement passé ou annulé | — | — | — | — | — | ✓ |
 | Effacer les données d'un membre (RGPD) | — | — | — | — | — | ✓ (pas son propre compte) |
 | Informations du club, liens utiles | — | — | — | — | — | ✓ |
 | Journal des modifications, sauvegarde | — | — | — | — | — | ✓ |

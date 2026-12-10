@@ -94,3 +94,4 @@ Secrets GitHub (sauvegarde nocturne uniquement, jamais dans Vercel) : `SUPABASE_
 | 47 | Carnet de vol : licence (PPL / LAPL, numéro, délivrance, qualification de nuit) |
 | 48 | Masse et centrage : réservoirs d'aile gauche et droite (PS28, B23, DA40, DR400) |
 | 49 | Boîte à idées : suggestions des membres, traitées par les administrateurs (Gestion → Boîte à idées) |
+| 50 | Événements : suppression définitive d'un événement passé ou annulé par un administrateur |

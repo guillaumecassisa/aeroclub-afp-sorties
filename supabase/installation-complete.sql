@@ -1,6 +1,6 @@
 -- =====================================================================
 --  INSTALLATION COMPLÈTE d'un nouveau site (projet Supabase vide)
---  = schéma de base + toutes les mises à jour (n°2 à n°49).
+--  = schéma de base + toutes les mises à jour (n°2 à n°50).
 --  Supabase > SQL Editor > New query > coller tout le fichier > Run.
 --  Ensuite (facultatif) : nouveau-club-vider-exemples.sql pour retirer
 --  les données d'exemple (avions, bar, liens, bons plans, shop de l'AFPA).
@@ -10140,6 +10140,42 @@ grant select, insert, update, delete on public.suggestions to authenticated;
 
 select 'MISE A JOUR 49 OK' as resultat,
        exists (select 1 from information_schema.tables where table_schema = 'public' and table_name = 'suggestions') as table_suggestions;
+
+
+-- =====================================================================
+-- migration-50-supprimer-evenement.sql
+-- =====================================================================
+-- =====================================================================
+--  Mise à jour n°50 : suppression définitive d'un événement par un administrateur
+--  Réservée aux administrateurs, et seulement pour un événement passé ou annulé
+--  (un événement à venir s'annule d'abord, pour que les inscrits soient prévenus).
+--  Les inscriptions et les avions de l'événement sont supprimés avec lui.
+--  Peut être exécutée plusieurs fois sans risque.
+--  À exécuter dans Supabase > SQL Editor > New query > Run.
+-- =====================================================================
+create or replace function public.delete_outing(p_id uuid)
+returns void
+language plpgsql security definer set search_path = ''
+as $$
+declare o record;
+begin
+  if public.app_role() is distinct from 'admin' then
+    raise exception 'Seul un administrateur peut supprimer un événement.';
+  end if;
+  select status, departure_at into o from public.outings where id = p_id;
+  if not found then
+    raise exception 'Événement introuvable.';
+  end if;
+  if o.status <> 'cancelled' and (o.departure_at is null or o.departure_at > now()) then
+    raise exception 'Annulez d''abord l''événement (les inscrits sont prévenus), puis supprimez-le.';
+  end if;
+  delete from public.outings where id = p_id;
+end $$;
+revoke execute on function public.delete_outing(uuid) from public, anon;
+grant execute on function public.delete_outing(uuid) to authenticated;
+
+select 'MISE A JOUR 50 OK' as resultat,
+       exists (select 1 from pg_proc where proname = 'delete_outing') as fonction_delete_outing;
 
 
 -- ===================== Vérification finale =====================
