@@ -24,25 +24,34 @@ const text = (fd: FormData, k: string, max: number) => String(fd.get(k) ?? "").t
 
 // ── Annonces ────────────────────────────────────────────────────────────────
 
+const TAB_KEYS = ["documents", "rex", "formations", "quiz"];
+/** Onglet d'où vient l'action (les annonces sont affichées en haut de tous les onglets) */
+const tabOf = (fd?: FormData) => {
+  const t = String(fd?.get("onglet") ?? "");
+  return TAB_KEYS.includes(t) ? t : "documents";
+};
+
 export async function createPost(formData: FormData) {
   await requireTeacher();
+  const tab = tabOf(formData);
   const title = text(formData, "title", 200);
   const body = text(formData, "body", 5000);
-  if (!title || !body) back("annonces", "erreur", "Titre et texte obligatoires.");
+  if (!title || !body) back(tab, "erreur", "Titre et texte obligatoires.");
   const supabase = await createClient();
   const { error } = await supabase
     .from("pedagogy_posts")
     .insert({ title, body, important: formData.get("important") === "on" });
-  if (error) back("annonces", "erreur", error.message);
-  back("annonces", "ok", "Annonce publiée.");
+  if (error) back(tab, "erreur", error.message);
+  back(tab, "ok", "Annonce publiée.");
 }
 
-export async function archivePost(id: string) {
+export async function archivePost(id: string, formData?: FormData) {
   await requireTeacher();
+  const tab = tabOf(formData);
   const supabase = await createClient();
   const { error } = await supabase.from("pedagogy_posts").update({ archived_at: new Date().toISOString() }).eq("id", id);
-  if (error) back("annonces", "erreur", error.message);
-  back("annonces", "ok", "Annonce retirée.");
+  if (error) back(tab, "erreur", error.message);
+  back(tab, "ok", "Annonce retirée.");
 }
 
 // ── Documents ───────────────────────────────────────────────────────────────
@@ -81,6 +90,20 @@ export async function archivePedaDocument(id: string) {
     .eq("id", id);
   if (error) back("documents", "erreur", error.message);
   back("documents", "ok", "Document retiré (conservé dans les archives).");
+}
+
+/** Renommer un document en ligne (et changer sa rubrique) */
+export async function renamePedaDocument(id: string, formData: FormData) {
+  await requireTeacher();
+  const title = text(formData, "title", 200);
+  if (!title) back("documents", "erreur", "Le nom du document ne peut pas être vide.");
+  const c = String(formData.get("category") ?? "");
+  const patch: Record<string, string> = { title };
+  if (PEDA_CATEGORIES.some((x) => x.key === c)) patch.category = c;
+  const supabase = await createClient();
+  const { error } = await supabase.from("pedagogy_documents").update(patch).eq("id", id);
+  if (error) back("documents", "erreur", error.message);
+  back("documents", "ok", "Document renommé.");
 }
 
 export async function restorePedaDocument(id: string) {

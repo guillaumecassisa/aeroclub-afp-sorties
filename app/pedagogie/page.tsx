@@ -13,6 +13,7 @@ import {
   archivePedaDocument,
   archivePost,
   createPost,
+  renamePedaDocument,
   restorePedaDocument,
   reviewRex,
   deleteQuizQuestion,
@@ -25,7 +26,6 @@ export const metadata: Metadata = { title: "Espace pédagogique" };
 export const dynamic = "force-dynamic";
 
 const TABS = [
-  { key: "annonces", label: "Annonces", icon: "📣" },
   { key: "documents", label: "Documents", icon: "📚" },
   { key: "rex", label: "Retours d'expérience", icon: "🛡️" },
   { key: "formations", label: "Formations", icon: "🎓" },
@@ -65,7 +65,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const teacher = canTeach(me);
   // « Questions du quiz » n'est pas un onglet : un bouton réservé au chef pilote, au resp. conformité et aux admins
   const tabs = TABS.filter((t) => t.key !== "quiz");
-  const tab: Tab = (sp.onglet === "quiz" && teacher ? "quiz" : (tabs.find((t) => t.key === sp.onglet)?.key ?? "annonces")) as Tab;
+  const tab: Tab = (sp.onglet === "quiz" && teacher ? "quiz" : (tabs.find((t) => t.key === sp.onglet)?.key ?? "documents")) as Tab;
 
   return (
     <>
@@ -88,6 +88,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         )}
       </div>
 
+      {/* Annonces pédagogiques : en haut de tous les onglets */}
+      <Annonces teacher={teacher} tab={tab} />
+
       <nav className="mb-6 flex flex-wrap gap-2" aria-label="Rubriques">
         {tabs.map((t) => (
           <Link
@@ -103,7 +106,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         ))}
       </nav>
 
-      {tab === "annonces" && <Annonces teacher={teacher} />}
       {tab === "documents" && <Documents teacher={teacher} />}
       {tab === "rex" && <RexTab teacher={teacher} myId={me.id} />}
       {tab === "formations" && <Formations organizer={canOrganize(me)} />}
@@ -114,7 +116,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
 
 // ── Annonces ────────────────────────────────────────────────────────────────
 
-async function Annonces({ teacher }: { teacher: boolean }) {
+async function Annonces({ teacher, tab }: { teacher: boolean; tab: Tab }) {
   const supabase = await createClient();
   const { data } = await supabase
     .from("pedagogy_posts")
@@ -124,49 +126,65 @@ async function Annonces({ teacher }: { teacher: boolean }) {
     .order("created_at", { ascending: false })
     .limit(50);
   const posts = (data ?? []) as Post[];
+  if (!posts.length && !teacher) return null;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-3">
-      <div className="space-y-3 lg:col-span-2">
-        {posts.length === 0 && <div className="card p-6 text-sm text-muted">Aucune annonce pour le moment.</div>}
-        {posts.map((p) => (
-          <article key={p.id} className={`card p-5 ${p.important ? "border-l-4 border-l-red" : ""}`}>
-            <div className="mb-1 flex flex-wrap items-start justify-between gap-2">
-              <h2 className="font-bold text-navy-2">
-                {p.important && <span className="pill mr-2 bg-danger-soft text-danger">Important</span>}
-                {p.title}
-              </h2>
-              <span className="text-xs text-muted">{formatDate(p.created_at)}</span>
-            </div>
-            <p className="whitespace-pre-line text-sm text-ink">{p.body}</p>
-            {teacher && (
-              <form action={archivePost.bind(null, p.id)} className="mt-3">
-                <SubmitButton className="text-xs text-danger hover:underline" pending="…" confirm="Retirer cette annonce ?">
-                  Retirer
+    <section className="card mb-6 p-5">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-bold text-navy-2">📣 Annonces pédagogiques</h2>
+        {teacher && (
+          <details className="relative w-full sm:w-auto">
+            <summary className="cursor-pointer text-right text-sm font-medium text-sky-600 hover:underline">+ Publier une annonce</summary>
+            <form action={createPost} className="mt-2 space-y-2 sm:w-96">
+              <input type="hidden" name="onglet" value={tab} />
+              <input name="title" placeholder="Titre" className="field" required maxLength={200} />
+              <textarea name="body" placeholder="Texte" className="field min-h-28" required maxLength={5000} />
+              <div className="flex items-center gap-3">
+                <label className="flex items-center gap-1 text-sm text-ink">
+                  <input type="checkbox" name="important" className="h-4 w-4 accent-navy-2" /> Important (en tête)
+                </label>
+                <SubmitButton className="btn-primary ml-auto" pending="Publication…">
+                  Publier
                 </SubmitButton>
-              </form>
-            )}
-          </article>
-        ))}
+              </div>
+            </form>
+          </details>
+        )}
       </div>
-      {teacher && (
-        <form action={createPost} className="card h-fit space-y-3 p-5">
-          <h2 className="font-semibold text-navy-2">Nouvelle annonce</h2>
-          <div>
-            <label htmlFor="post-title" className="label">Titre</label>
-            <input id="post-title" name="title" className="field" required maxLength={200} />
-          </div>
-          <div>
-            <label htmlFor="post-body" className="label">Texte</label>
-            <textarea id="post-body" name="body" className="field min-h-36" required maxLength={5000} />
-          </div>
-          <label className="flex items-center gap-2 text-sm text-ink">
-            <input type="checkbox" name="important" className="h-4 w-4 accent-sky" /> Important (affichée en tête)
-          </label>
-          <SubmitButton pending="Publication…">Publier</SubmitButton>
-        </form>
+      {posts.length === 0 ? (
+        <p className="text-sm text-muted">Aucune annonce pour le moment.</p>
+      ) : (
+        <ul className="space-y-3">
+          {posts.map((p) => (
+            <li key={p.id} className={`rounded-xl p-3 text-sm ${p.important ? "bg-wait-soft" : "bg-paper"}`}>
+              {/* Annonce repliée : titre et premières lignes ; un clic déroule la suite */}
+              <details className="group">
+                <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                  <p className="flex items-start justify-between gap-3 font-semibold text-ink">
+                    <span>
+                      {p.important && "⚠️ "}
+                      {p.title} <span className="text-xs font-normal text-muted">· {formatDate(p.created_at)}</span>
+                    </span>
+                    <span className="shrink-0 text-xs font-medium text-sky-600 group-open:hidden">Lire la suite ▾</span>
+                    <span className="hidden shrink-0 text-xs font-medium text-sky-600 group-open:inline">Réduire ▴</span>
+                  </p>
+                  <p className="mt-1 line-clamp-2 text-muted group-open:hidden">{p.body.replace(/\s+/g, " ")}</p>
+                </summary>
+                <p className="mt-1 whitespace-pre-wrap text-muted">{p.body}</p>
+              </details>
+              {teacher && (
+                <form action={archivePost.bind(null, p.id)} className="mt-1">
+                  <input type="hidden" name="onglet" value={tab} />
+                  <SubmitButton className="text-xs text-danger hover:underline" pending="…" confirm="Retirer cette annonce ?">
+                    Retirer
+                  </SubmitButton>
+                </form>
+              )}
+            </li>
+          ))}
+        </ul>
       )}
-    </div>
+    </section>
   );
 }
 
@@ -221,6 +239,24 @@ async function Documents({ teacher }: { teacher: boolean }) {
                   {d.title}
                 </a>
                 <span className="text-xs text-muted">{size(d.size_bytes)} · {formatDate(d.created_at)}</span>
+                {teacher && (
+                  <details className="group basis-full sm:basis-auto">
+                    <summary className="cursor-pointer list-none text-xs text-sky hover:underline [&::-webkit-details-marker]:hidden">✏️ Renommer</summary>
+                    <form action={renamePedaDocument.bind(null, d.id)} className="mt-2 flex flex-wrap items-center gap-2">
+                      <input name="title" defaultValue={d.title} required maxLength={200} className="field min-w-0 flex-1 py-1.5 sm:w-72" />
+                      <select name="category" defaultValue={d.category} className="field w-auto py-1.5">
+                        {PEDA_CATEGORIES.map((c) => (
+                          <option key={c.key} value={c.key}>
+                            {c.label}
+                          </option>
+                        ))}
+                      </select>
+                      <SubmitButton className="btn-primary py-1.5" pending="…">
+                        Enregistrer
+                      </SubmitButton>
+                    </form>
+                  </details>
+                )}
                 {teacher && (
                   <form action={archivePedaDocument.bind(null, d.id)}>
                     <SubmitButton className="text-xs text-danger hover:underline" pending="…" confirm={`Retirer « ${d.title} » ?`}>
