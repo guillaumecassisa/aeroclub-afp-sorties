@@ -11,7 +11,7 @@ export default async function Page() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-navy-2">Sauvegarde des données</h1>
         <p className="text-sm text-muted">
-          Téléchargez une copie complète des données du club : membres, événements, bar, shop, flotte, documents (liste),
+          Télécharge une copie complète des données du club : membres, événements, bar, shop, flotte, documents (liste),
           pédagogie, REX, journal…
         </p>
       </div>
@@ -21,7 +21,7 @@ export default async function Page() {
           Télécharger la sauvegarde (.json)
         </a>
         <p className="text-xs text-muted">
-          Le fichier contient des données personnelles : conservez-le dans un endroit sûr (pas en pièce jointe d&apos;email,
+          Le fichier contient des données personnelles : conserve-le dans un endroit sûr (pas en pièce jointe d&apos;email,
           pas sur un ordinateur partagé). Conseil : une sauvegarde par mois, et avant chaque grosse modification.
         </p>
       </div>

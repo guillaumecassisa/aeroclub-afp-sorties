@@ -31,9 +31,9 @@ export function ProfileForm({ me, hasReleases }: { me: Profile; hasReleases: boo
       >
         <div className="card w-full max-w-sm p-6 text-center" onClick={(e) => e.stopPropagation()}>
           <p className="mb-2 text-3xl" aria-hidden>✈️</p>
-          <h2 id="remind-title" className="mb-2 text-lg font-bold text-navy-2">N&apos;oubliez pas de renseigner vos lâchers machines</h2>
+          <h2 id="remind-title" className="mb-2 text-lg font-bold text-navy-2">N&apos;oublie pas de renseigner tes lâchers machines</h2>
           <p className="mb-5 text-sm text-muted">
-            Sans lâcher déclaré, vous ne pourrez être placé dans un avion lors des sorties que si un instructeur est à bord.
+            Sans lâcher déclaré, tu ne pourras être placé dans un avion lors des sorties que si un instructeur est à bord.
           </p>
           <div className="flex flex-col gap-2">
             <button type="button" className="btn-primary" onClick={goToReleases}>Renseigner mes lâchers</button>
@@ -56,7 +56,7 @@ export function ProfileForm({ me, hasReleases }: { me: Profile; hasReleases: boo
       <div>
         <label className="label" htmlFor="email">Email de connexion</label>
         <input className="field bg-paper text-muted" id="email" value={me.email} readOnly />
-        <p className="mt-1 text-xs text-muted">Pour changer d&apos;email, contactez un administrateur du club.</p>
+        <p className="mt-1 text-xs text-muted">Pour changer d&apos;email, contacte un administrateur du club.</p>
       </div>
       <div>
         <label className="label" htmlFor="address">Adresse postale</label>
@@ -76,7 +76,7 @@ export function ProfileForm({ me, hasReleases }: { me: Profile; hasReleases: boo
         </div>
       </fieldset>
       <p className="text-xs text-muted">
-        L&apos;annuaire du club affiche votre nom, votre téléphone et vos lâchers. L&apos;adresse et la personne à prévenir
+        L&apos;annuaire du club affiche ton nom, ton téléphone et tes lâchers. L&apos;adresse et la personne à prévenir
         ne sont visibles que par les instructeurs et les administrateurs.
       </p>
       <FormMessage state={state} />

@@ -38,7 +38,7 @@ export async function saveEntry(_: CarnetState, fd: FormData): Promise<CarnetSta
     let total = dur("total", "Durée totale");
     if (!total && kind === "vol") total = blockMinutes(dep_time, arr_time) ?? 0;
     if (kind === "vol" && !total && !parseDuration(String(fd.get("sim") ?? "")))
-      return { error: "Indiquez la durée totale du vol, ou les heures de départ et d'arrivée." };
+      return { error: "Indique la durée totale du vol, ou les heures de départ et d'arrivée." };
 
     const row: Record<string, unknown> = {
       kind,

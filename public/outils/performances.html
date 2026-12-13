@@ -230,7 +230,7 @@
           </div>
           <select id="rwySel" onchange="applyRunway()" disabled><option value="">Piste</option></select>
         </div>
-        <div class="hint" id="rwyInfo">Choisissez un terrain puis une piste : la distance déclarée de la carte VAC en vigueur est reprise quand le SIA la publie.</div>
+        <div class="hint" id="rwyInfo">Choisis un terrain puis une piste : la distance déclarée de la carte VAC en vigueur est reprise quand le SIA la publie.</div>
       </div>
 
 
@@ -879,7 +879,7 @@ const AD = { deco: newAd(), atter: newAd() };
 const S = () => AD[phase];
 fetch('/outils/pistes.json?v=' + Date.now(), { credentials: 'same-origin', cache: 'no-store' }).then(r => r.json()).then(d => {
   PISTES = d;
-}).catch(() => info('Liste des terrains indisponible : rechargez la page, ou saisissez la longueur à la main.', 'terrain-attention'));
+}).catch(() => info('Liste des terrains indisponible : recharge la page, ou saisis la longueur à la main.', 'terrain-attention'));
 
 // Recherche par code OACI ou par nom (sans tenir compte des accents)
 const norm = (x) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
@@ -944,7 +944,7 @@ function onAdInput(){
   // Altitude terrain : OurAirports tout de suite, remplacée par celle de la carte VAC dès qu'elle est lue
   st.elev = typeof ad.e === 'number' ? { ft: ad.e, vac: false } : null;
   if (st.elev) { st.alti = st.elev.ft; document.getElementById('altiTerrain').value = st.elev.ft; }
-  info(ad.r.length ? 'Lecture de la carte VAC en vigueur…' : 'Aucune piste connue pour ce terrain : saisissez les valeurs de la VAC.', '');
+  info(ad.r.length ? 'Lecture de la carte VAC en vigueur…' : 'Aucune piste connue pour ce terrain : saisis les valeurs de la VAC.', '');
   loadVac(st, ++adReq);
   calc();
 }
@@ -1003,7 +1003,7 @@ function applyRunway(){
   st.rwy = document.getElementById('rwySel').value;
   const deco = phase === 'deco';
   const rw = runwayAvail(phase);
-  if (!rw) { info(st.icao ? elevNote() : 'Choisissez un terrain puis une piste : la distance déclarée de la carte VAC en vigueur est reprise quand le SIA la publie.', ''); calc(); return; }
+  if (!rw) { info(st.icao ? elevNote() : 'Choisis un terrain puis une piste : la distance déclarée de la carte VAC en vigueur est reprise quand le SIA la publie.', ''); calc(); return; }
   const r = rw.r;
   const vacLink = st.meta && st.meta.url ? ' · <a href="' + st.meta.url + '" target="_blank" rel="noopener">VAC ' + st.icao + ' ↗</a>' : '';
   let html, cls;
@@ -1013,7 +1013,7 @@ function applyRunway(){
   } else {
     html = 'Longueur ' + (deco ? '' : 'utilisable à l’atterrissage ') + '≈ <b>' + rw.len + ' m</b>' +
       (!deco && r.thr ? ' (piste ' + r.len + ' m − seuil décalé ' + r.thr + ' m)' : '') +
-      ' — donnée indicative (OurAirports) : la VAC de ce terrain ne publie pas de distances déclarées, <b>vérifiez-la</b>' + vacLink;
+      ' — donnée indicative (OurAirports) : la VAC de ce terrain ne publie pas de distances déclarées, <b>vérifie-la</b>' + vacLink;
     cls = 'terrain-attention';
   }
   document.getElementById('pisteLen').value = rw.len;
@@ -1039,7 +1039,7 @@ setPhase = function(p){
   fillRunways();
   document.getElementById('terrainCadreTitre').textContent = 'Terrain et piste ' + (p === 'deco' ? 'de décollage' : 'd’atterrissage') + ' — remplit l’altitude terrain et la distance disponible';
   document.getElementById('lbl-pisteLen').textContent = (p === 'deco' ? 'Distance de décollage disponible (TORA, m)' : 'Distance d’atterrissage disponible (LDA, m)') + (runwayAvail(p) ? ' — modifiable' : ' — optionnel');
-  if (runwayAvail(p)) applyRunway(); else { info(st.icao ? elevNote() : 'Choisissez un terrain puis une piste : la distance déclarée de la carte VAC en vigueur est reprise quand le SIA la publie.', ''); calc(); }
+  if (runwayAvail(p)) applyRunway(); else { info(st.icao ? elevNote() : 'Choisis un terrain puis une piste : la distance déclarée de la carte VAC en vigueur est reprise quand le SIA la publie.', ''); calc(); }
 };
 
 // Dossier de vol : toutes les données du calcul, décollage ET atterrissage, pour le PDF généré par le site

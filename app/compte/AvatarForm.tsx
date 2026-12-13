@@ -45,7 +45,7 @@ export function AvatarForm({ url, name }: { url: string | null; name: string }) 
       fd.set("avatar", new File([blob], "avatar.jpg", { type: "image/jpeg" }));
       startTransition(() => upload(fd));
     } catch {
-      setLocalError("Impossible de lire cette image. Essayez une photo JPEG ou PNG.");
+      setLocalError("Impossible de lire cette image. Essaie une photo JPEG ou PNG.");
     }
   }
 
@@ -69,7 +69,7 @@ export function AvatarForm({ url, name }: { url: string | null; name: string }) 
               className="btn-secondary"
               disabled={busy}
               onClick={() => {
-                if (!window.confirm("Supprimer votre photo de profil ?")) return;
+                if (!window.confirm("Supprimer ta photo de profil ?")) return;
                 setPreview(null);
                 startTransition(() => remove());
               }}
@@ -78,7 +78,7 @@ export function AvatarForm({ url, name }: { url: string | null; name: string }) 
             </button>
           )}
         </div>
-        <p className="text-xs text-muted">Une photo où l&apos;on voit bien votre visage. Elle est recadrée automatiquement.</p>
+        <p className="text-xs text-muted">Une photo où l&apos;on voit bien ton visage. Elle est recadrée automatiquement.</p>
         <FormMessage state={message} />
       </div>
     </div>

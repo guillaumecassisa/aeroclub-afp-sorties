@@ -11,21 +11,21 @@ import { CATEGORIES, STATUSES, type SuggestionState } from "@/lib/suggestions";
 export async function sendSuggestion(_: SuggestionState, fd: FormData): Promise<SuggestionState> {
   const me = await requireMember();
   const message = String(fd.get("message") ?? "").trim().slice(0, 2000);
-  if (message.length < 3) return { error: "Écrivez votre suggestion." };
+  if (message.length < 3) return { error: "Écris ta suggestion." };
   const c = String(fd.get("category") ?? "idee");
   const category = (c in CATEGORIES ? c : "idee") as keyof typeof CATEGORIES;
   const page = String(fd.get("page") ?? "").slice(0, 200) || null;
 
   const supabase = await createClient();
   const { error } = await supabase.from("suggestions").insert({ message, category, page });
-  if (error) return { error: "Envoi impossible pour le moment, réessayez plus tard." };
+  if (error) return { error: "Envoi impossible pour le moment, réessaie plus tard." };
   try {
     await notifySuggestion(me.full_name || me.email, CATEGORIES[category], message, page);
   } catch {
     /* l'email est un plus : la suggestion est enregistrée */
   }
   revalidatePath("/gestion/suggestions");
-  return { ok: "Merci ! Votre suggestion a bien été envoyée au bureau." };
+  return { ok: "Merci ! Ta suggestion a bien été envoyée au bureau." };
 }
 
 /** Administrateurs : statut et réponse */

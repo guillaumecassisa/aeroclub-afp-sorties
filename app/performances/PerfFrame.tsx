@@ -88,7 +88,7 @@ export function PerfFrame({ src, fleet }: { src: string; fleet: Plane[] }) {
     setErr(null);
     const snap = calc()?.perfDossier?.();
     if (!snap || !plane) {
-      setErr("Le calculateur n'est pas encore chargé : patientez une seconde et réessayez.");
+      setErr("Le calculateur n'est pas encore chargé : patiente une seconde et réessaie.");
       return;
     }
     setBusy(true);
@@ -96,7 +96,7 @@ export function PerfFrame({ src, fleet }: { src: string; fleet: Plane[] }) {
       saveDossierPart(plane.registration, "perf", snap);
       await downloadDossierVol({ registration: plane.registration, model: plane.model, perf: snap, mb: loadDossierPart(plane.registration, "mb") });
     } catch {
-      setErr("Le PDF n'a pas pu être créé. Réessayez.");
+      setErr("Le PDF n'a pas pu être créé. Réessaie.");
     } finally {
       setBusy(false);
     }
@@ -120,7 +120,7 @@ export function PerfFrame({ src, fleet }: { src: string; fleet: Plane[] }) {
         </button>
         <p className="w-full text-xs text-muted">
           Dossier de vol A4 à emporter : conditions, décollage et atterrissage, plus la masse et centrage de {reg || "cet avion"} si
-          vous l&apos;avez calculée aujourd&apos;hui sur cet appareil.
+          tu l&apos;as calculée aujourd&apos;hui sur cet appareil.
         </p>
         {err && <p className="w-full text-sm text-danger">{err}</p>}
       </div>

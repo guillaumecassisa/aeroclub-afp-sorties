@@ -43,7 +43,7 @@ function back(key: "ok" | "erreur", msg: string): never {
 export async function updateAircraftType(id: string, formData: FormData) {
   await requireFleetManager();
   const type = normalizeType(String(formData.get("type") ?? ""));
-  if (!type) back("erreur", "Indiquez un type.");
+  if (!type) back("erreur", "Indique un type.");
   const supabase = await createClient();
   const { data, error } = await supabase.from("aircraft").update({ type }).eq("id", id).select("id");
   if (error) back("erreur", error.message);

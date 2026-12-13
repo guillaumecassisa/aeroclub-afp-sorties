@@ -105,7 +105,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
       </p>
       {error && (
         <p className="mb-4 rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">
-          Journal indisponible : exécutez le fichier « mise-a-jour-complete.sql » dans Supabase.
+          Journal indisponible : exécute le fichier « mise-a-jour-complete.sql » dans Supabase.
         </p>
       )}
       <nav className="mb-4 flex flex-wrap gap-1.5" aria-label="Filtrer">

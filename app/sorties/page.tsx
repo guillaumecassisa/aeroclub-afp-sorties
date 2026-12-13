@@ -82,7 +82,7 @@ export default async function Page({
       {projects.length > 0 && (
         <section className="mb-8">
           <h2 className="mb-1 text-sm font-semibold tracking-wide text-muted uppercase">📌 Projets · date à définir</h2>
-          <p className="mb-3 text-xs text-muted">Inscrivez-vous pour montrer votre intérêt : vous serez prévenu(e) quand la date sera fixée.</p>
+          <p className="mb-3 text-xs text-muted">Inscris-toi pour montrer ton intérêt : tu seras prévenu(e) quand la date sera fixée.</p>
           <div className="space-y-3">
             {projects.map((o) => (
               <OutingCard key={o.id} outing={o} />

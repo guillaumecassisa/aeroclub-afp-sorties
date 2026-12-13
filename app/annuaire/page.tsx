@@ -17,7 +17,7 @@ export default async function Page() {
       <Banner erreur={error?.message} />
       <h1 className="text-2xl font-bold tracking-tight text-navy-2">Annuaire des membres</h1>
       <p className="mb-5 text-sm text-muted">
-        {members.length} membre{members.length > 1 ? "s" : ""}. Touchez un numéro pour appeler. Pour modifier vos informations,
+        {members.length} membre{members.length > 1 ? "s" : ""}. Touche un numéro pour appeler. Pour modifier tes informations,
         passez par « Mon compte ».
       </p>
       <DirectoryList members={members} meId={me.id} />

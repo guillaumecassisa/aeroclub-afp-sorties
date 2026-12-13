@@ -29,11 +29,11 @@ export async function addTip(formData: FormData) {
   await requireMember();
   const code = String(formData.get("icao") ?? "").trim().toUpperCase().slice(0, 4);
   const ad = AERODROMES.find((a) => a.icao === code);
-  if (!ad) back("erreur", "Choisissez un aérodrome de la liste (code OACI, ex. LFMA).");
+  if (!ad) back("erreur", "Choisis un aérodrome de la liste (code OACI, ex. LFMA).");
   const category = String(formData.get("category") ?? "resto");
   if (!TIP_CATEGORIES.some((c) => c.key === category)) back("erreur", "Catégorie inconnue.");
   const title = String(formData.get("title") ?? "").trim().slice(0, 80);
-  if (!title) back("erreur", "Donnez un nom au bon plan.");
+  if (!title) back("erreur", "Donne un nom au bon plan.");
   const description = String(formData.get("description") ?? "").trim().slice(0, 1000) || null;
   const contact = cleanContact(String(formData.get("contact") ?? ""));
   if (contact === undefined) back("erreur", "Lien ou téléphone invalide.");
@@ -41,7 +41,7 @@ export async function addTip(formData: FormData) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) back("erreur", "Vous devez être connecté.");
+  if (!user) back("erreur", "Tu dois être connecté.");
   const { error } = await supabase.from("airfield_tips").insert({
     icao: ad.icao,
     airfield_name: ad.name,

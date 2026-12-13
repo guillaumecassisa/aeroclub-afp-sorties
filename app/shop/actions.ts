@@ -39,8 +39,8 @@ export async function placeOrder(formData: FormData) {
   const hasSizes = item.sizes && item.sizes.trim().length > 0;
   const hasColors = item.colors && item.colors.trim().length > 0;
 
-  if (hasSizes && !size) redirect(`/shop?erreur=Veuillez+choisir+une+taille`);
-  if (hasColors && !color) redirect(`/shop?erreur=Veuillez+choisir+une+couleur`);
+  if (hasSizes && !size) redirect(`/shop?erreur=Choisis+une+taille`);
+  if (hasColors && !color) redirect(`/shop?erreur=Choisis+une+couleur`);
 
   const itemName = item.name ?? "Article";
 
@@ -58,7 +58,7 @@ export async function placeOrder(formData: FormData) {
   if (error) redirect(`/shop?erreur=${encodeURIComponent(error.message)}`);
 
   revalidatePath("/shop");
-  redirect("/shop?ok=Commande+enregistree+!+Le+tresorier+vous+contactera+pour+la+suite");
+  redirect("/shop?ok=Commande+enregistree+!+Le+tresorier+te+contactera+pour+la+suite");
 }
 
 // ── Annuler ma commande ──────────────────────────────────────────────────────
@@ -66,7 +66,7 @@ export async function placeOrder(formData: FormData) {
 export async function cancelOrder(orderId: string) {
   await requireMember();
   const supabase = await createClient();
-  // La base vérifie que la commande est bien la vôtre et encore « en attente »
+  // La base vérifie que la commande est bien celle du membre et encore « en attente »
   const { error } = await supabase.rpc("cancel_shop_order", { p_id: orderId });
   if (error) redirect(`/shop?erreur=${encodeURIComponent(error.message)}`);
 
@@ -142,7 +142,7 @@ export async function stockAdd(formData: FormData) {
   await requireAdmin();
   const supabase = await createClient();
   const qty = parseInt(String(formData.get("qty") ?? ""), 10);
-  if (!Number.isFinite(qty) || qty === 0) redirect("/shop/admin?onglet=stock&erreur=Indiquez+une+quantit%C3%A9");
+  if (!Number.isFinite(qty) || qty === 0) redirect("/shop/admin?onglet=stock&erreur=Indique+une+quantit%C3%A9");
   const { error } = await supabase.rpc("shop_stock_add", {
     p_item: String(formData.get("item_id") ?? ""),
     p_size: String(formData.get("size") ?? ""),

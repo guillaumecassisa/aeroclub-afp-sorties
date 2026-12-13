@@ -90,9 +90,9 @@ export async function notifySeatChanges(changes: SeatChange[] | null | undefined
               subject: `✈️ Place confirmée : ${outing.title}`,
               text:
                 `Bonjour ${c.full_name || ""},\n\n` +
-                `Bonne nouvelle : une place s'est libérée. Vous passez de la liste d'attente à la liste des participants ` +
+                `Bonne nouvelle : une place s'est libérée. Tu passes de la liste d'attente à la liste des participants ` +
                 `pour la sortie « ${outing.title} » ${du(outing)}.\n\n` +
-                `Si vous ne pouvez plus y participer, merci de vous désinscrire rapidement pour laisser la place au suivant.\n\n` +
+                `Si tu ne peux plus y participer, merci de te désinscrire rapidement pour laisser la place au suivant.\n\n` +
                 `${link(outing)}\n\n— ${CLUB_NAME}`,
             }
           : {
@@ -101,8 +101,8 @@ export async function notifySeatChanges(changes: SeatChange[] | null | undefined
               text:
                 `Bonjour ${c.full_name || ""},\n\n` +
                 `Suite à une modification des avions de la sortie « ${outing.title} » ${du(outing)}, ` +
-                `le nombre de places a diminué et vous repassez en tête de liste d'attente. ` +
-                `Vous serez prévenu(e) automatiquement si une place se libère.\n\n` +
+                `le nombre de places a diminué et tu repasses en tête de liste d'attente. ` +
+                `Tu seras prévenu(e) automatiquement si une place se libère.\n\n` +
                 `${link(outing)}\n\n— ${CLUB_NAME}`,
             },
       ),
@@ -145,7 +145,7 @@ export async function notifyReview(
           subject: `✈️ Sortie validée : ${outing.title}`,
           text:
             `Bonjour ${proposer.full_name || ""},\n\n` +
-            `Votre proposition « ${outing.title} » ${du(outing)} a été validée : elle est maintenant publiée et les membres peuvent s'inscrire.\n\n` +
+            `Ta proposition « ${outing.title} » ${du(outing)} a été validée : elle est maintenant publiée et les membres peuvent s'inscrire.\n\n` +
             `${link(outing)}\n\n— ${CLUB_NAME}`,
         }
       : {
@@ -153,9 +153,9 @@ export async function notifyReview(
           subject: `Sortie non retenue : ${outing.title}`,
           text:
             `Bonjour ${proposer.full_name || ""},\n\n` +
-            `Votre proposition « ${outing.title} » ${du(outing)} n'a pas été validée.` +
+            `Ta proposition « ${outing.title} » ${du(outing)} n'a pas été validée.` +
             (reason ? `\nMotif : ${reason}` : "") +
-            `\n\nVous pouvez la modifier depuis le site : elle repartira alors en validation.\n\n${link(outing)}\n\n— ${CLUB_NAME}`,
+            `\n\nTu peux la modifier depuis le site : elle repartira alors en validation.\n\n${link(outing)}\n\n— ${CLUB_NAME}`,
         },
   ]);
 }
@@ -214,7 +214,7 @@ export async function notifyEventPublished(
       ? { icon: "📌", label: `${base.label} en projet` }
       : base;
   const when = !ev.dates.length
-    ? `Date à définir : inscrivez-vous dès maintenant pour montrer votre intérêt, vous serez prévenu(e) quand la date sera fixée.`
+    ? `Date à définir : inscris-toi dès maintenant pour montrer ton intérêt, tu seras prévenu(e) quand la date sera fixée.`
     : ev.dates.length === 1
       ? `Le ${formatDateTime(ev.dates[0])}`
       : `${ev.dates.length} dates :\n${ev.dates.map((d) => `  • ${formatDateTime(d)}`).join("\n")}`;
@@ -235,7 +235,7 @@ export async function notifyEventPublished(
     ``,
     `— ${CLUB_NAME}`,
     ``,
-    `Vous ne souhaitez plus recevoir ces annonces ? Désactivez-les dans « Mon compte » sur le site.`,
+    `Tu ne souhaites plus recevoir ces annonces ? Désactive-les dans « Mon compte » sur le site.`,
   ].filter((l): l is string => l !== null);
   const subject = `${k.icon} ${k.label} : ${ev.title}`;
   const text = lines.join("\n");
@@ -273,14 +273,14 @@ export async function notifyMemberApproved(to: string, fullName: string | null) 
   await sendAll([
     {
       to,
-      subject: `✈️ Votre compte ${CLUB_NAME} est validé`,
+      subject: `✈️ Ton compte ${CLUB_NAME} est validé`,
       text: [
         `Bonjour${prenom ? ` ${prenom}` : ""},`,
         "",
-        `Bonne nouvelle : votre compte sur l'espace membres de l'${CLUB_NAME} vient d'être validé.`,
-        "Vous avez maintenant accès à tout le site : sorties et événements, flotte, préparation des vols, carnet de vol, bar, shop…",
+        `Bonne nouvelle : ton compte sur l'espace membres de l'${CLUB_NAME} vient d'être validé.`,
+        "Tu as maintenant accès à tout le site : sorties et événements, flotte, préparation des vols, carnet de vol, bar, shop…",
         "",
-        `Connectez-vous : ${SITE_URL ? `${SITE_URL}/connexion` : "sur l'espace membres du club"}`,
+        `Connecte-toi : ${SITE_URL ? `${SITE_URL}/connexion` : "sur l'espace membres du club"}`,
         "",
         "Bons vols !",
         CLUB_NAME,
@@ -303,7 +303,7 @@ export async function notifyNewSignup(fullName: string, email: string) {
         "",
         `Valider : ${SITE_URL ? `${SITE_URL}/droits` : "Gestion → Membres et droits"}`,
         "",
-        "(Si l'adresse email n'a pas encore été confirmée par le membre, attendez qu'il clique sur le lien reçu.)",
+        "(Si l'adresse email n'a pas encore été confirmée par le membre, attends qu'il clique sur le lien reçu.)",
       ].join("\n"),
     },
   ]);

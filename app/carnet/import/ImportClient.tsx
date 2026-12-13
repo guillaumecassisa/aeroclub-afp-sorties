@@ -33,7 +33,7 @@ export function ImportClient({ existing, models }: { existing: string[]; models:
     if (!f) return;
     if (f.size > 5_000_000) return setMsg({ error: "Fichier trop lourd (5 Mo maximum)." });
     if (/\.xlsx?$/i.test(f.name))
-      return setMsg({ error: "C'est un fichier Excel : ouvrez-le puis « Enregistrer sous » → CSV (séparateur point-virgule), et importez ce CSV." });
+      return setMsg({ error: "C'est un fichier Excel : ouvre-le puis « Enregistrer sous » → CSV (séparateur point-virgule), et importe ce CSV." });
     const text = decodeFile(await f.arrayBuffer());
     const parsed = parseCsv(text);
     if (parsed.length < 2) return setMsg({ error: "Fichier vide ou illisible." });
@@ -93,7 +93,7 @@ export function ImportClient({ existing, models }: { existing: string[]; models:
         skipped += res?.skipped ?? 0;
       }
       setProgress(undefined);
-      setMsg({ ok: `${inserted} vol${inserted > 1 ? "s" : ""} ajouté${inserted > 1 ? "s" : ""} à votre carnet${skipped ? ` (${skipped} ignoré${skipped > 1 ? "s" : ""})` : ""}.` });
+      setMsg({ ok: `${inserted} vol${inserted > 1 ? "s" : ""} ajouté${inserted > 1 ? "s" : ""} à ton carnet${skipped ? ` (${skipped} ignoré${skipped > 1 ? "s" : ""})` : ""}.` });
       setRows([]);
       setFileName("");
       router.refresh();
@@ -104,20 +104,20 @@ export function ImportClient({ existing, models }: { existing: string[]; models:
     <div className="space-y-4">
       {/* 1. Exporter depuis Aerogest */}
       <section className="rounded-2xl border border-line bg-white p-4 shadow-sm">
-        <h2 className="text-sm font-bold text-navy-2">1. Exportez vos vols depuis Aerogest</h2>
+        <h2 className="text-sm font-bold text-navy-2">1. Exporte tes vols depuis Aerogest</h2>
         <ol className="mt-1 list-decimal space-y-0.5 pl-5 text-sm text-ink">
-          <li>Connectez-vous à Aerogest et ouvrez la liste de vos vols (carnet de vol / mes vols).</li>
-          <li>Choisissez la période la plus large possible (depuis votre premier vol).</li>
-          <li>Exportez au format <b>CSV</b>. Si vous n&apos;avez qu&apos;un export Excel, ouvrez-le puis « Enregistrer sous » → CSV.</li>
+          <li>Connecte-toi à Aerogest et ouvre la liste de tes vols (carnet de vol / mes vols).</li>
+          <li>Choisis la période la plus large possible (depuis ton premier vol).</li>
+          <li>Exporte au format <b>CSV</b>. Si tu n&apos;as qu&apos;un export Excel, ouvre-le puis « Enregistrer sous » → CSV.</li>
         </ol>
       </section>
 
       {/* 2. Choisir le fichier */}
       <section className="rounded-2xl border border-line bg-white p-4 shadow-sm">
-        <h2 className="text-sm font-bold text-navy-2">2. Choisissez le fichier CSV</h2>
+        <h2 className="text-sm font-bold text-navy-2">2. Choisis le fichier CSV</h2>
         <label className="mt-2 flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-line bg-paper px-4 py-6 text-center hover:border-navy-2">
           <span className="text-2xl">📄</span>
-          <span className="text-sm font-semibold text-navy-2">{fileName || "Cliquez pour choisir votre fichier .csv"}</span>
+          <span className="text-sm font-semibold text-navy-2">{fileName || "Clique pour choisir ton fichier .csv"}</span>
           <span className="text-xs text-muted">{fileName ? `${rows.length - headerRow - 1} lignes lues` : "Séparateur ; , ou tabulation · 5 Mo maximum"}</span>
           <input type="file" accept=".csv,.txt,text/csv,.xls,.xlsx" className="sr-only" onChange={(e) => onFile(e.target.files?.[0])} />
         </label>
@@ -137,7 +137,7 @@ export function ImportClient({ existing, models }: { existing: string[]; models:
           {/* 3. Colonnes */}
           <section className="rounded-2xl border border-line bg-white p-4 shadow-sm">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-sm font-bold text-navy-2">3. Vérifiez la correspondance des colonnes</h2>
+              <h2 className="text-sm font-bold text-navy-2">3. Vérifie la correspondance des colonnes</h2>
               <label className="text-xs text-muted">
                 Ligne d&apos;en-tête{" "}
                 <select className="field ml-1 inline-block w-auto py-0.5 text-xs" value={headerRow} onChange={(e) => {
@@ -181,7 +181,7 @@ export function ImportClient({ existing, models }: { existing: string[]; models:
             )}
             {(!hasDate || !hasDuration) && (
               <p className="mt-2 rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">
-                Indiquez au moins la colonne <b>Date du vol</b> et la colonne <b>Durée du vol</b> (ou les heures de départ et d&apos;arrivée).
+                Indique au moins la colonne <b>Date du vol</b> et la colonne <b>Durée du vol</b> (ou les heures de départ et d&apos;arrivée).
               </p>
             )}
           </section>
@@ -198,7 +198,7 @@ export function ImportClient({ existing, models }: { existing: string[]; models:
             </div>
             {(dups > 0 || result.errors.length > 0) && (
               <p className="mt-1 text-xs text-muted">
-                {dups > 0 && `${dups} vol${dups > 1 ? "s" : ""} déjà dans votre carnet (ignoré${dups > 1 ? "s" : ""}). `}
+                {dups > 0 && `${dups} vol${dups > 1 ? "s" : ""} déjà dans ton carnet (ignoré${dups > 1 ? "s" : ""}). `}
                 {result.errors.length > 0 && `${result.errors.length} ligne${result.errors.length > 1 ? "s" : ""} non reconnue${result.errors.length > 1 ? "s" : ""} : `}
                 {result.errors.slice(0, 5).map((e) => `ligne ${e.line} (${e.message})`).join(", ")}
                 {result.errors.length > 5 && "…"}
@@ -242,7 +242,7 @@ export function ImportClient({ existing, models }: { existing: string[]; models:
               {fresh.length > 15 && <p className="mt-1 text-xs text-muted">… et {fresh.length - 15} autres vols.</p>}
             </div>
             <p className="mt-2 text-[11px] text-muted">
-              Sans colonne « atterrissages », 1 atterrissage de jour est compté par vol. Vous pourrez corriger chaque ligne ensuite dans votre carnet.
+              Sans colonne « atterrissages », 1 atterrissage de jour est compté par vol. Tu pourras corriger chaque ligne ensuite dans ton carnet.
             </p>
           </section>
         </>

@@ -365,7 +365,7 @@ async function RexTab({ teacher, myId }: { teacher: boolean; myId: string }) {
           <h2 className="font-semibold text-navy-2">Déposer un retour d&apos;expérience</h2>
           <p className="text-xs text-muted">
             Erreur, incident, situation inhabituelle : le partager aide tout le monde. Pas de jugement, pas de sanction —
-            seuls le chef pilote et le responsable conformité lisent votre récit.
+            seuls le chef pilote et le responsable conformité lisent ton récit.
           </p>
           <div>
             <label htmlFor="rex-title" className="label">En une phrase</label>
@@ -393,13 +393,13 @@ async function RexTab({ teacher, myId }: { teacher: boolean; myId: string }) {
               className="field min-h-36"
               required
               maxLength={5000}
-              placeholder="Contexte, ce qui s'est passé, ce que vous avez fait, ce qui aurait pu l'éviter…"
+              placeholder="Contexte, ce qui s'est passé, ce que tu as fait, ce qui aurait pu l'éviter…"
             />
           </div>
           <label className="flex items-start gap-2 text-sm text-ink">
             <input type="checkbox" name="anonymous" className="mt-0.5 h-4 w-4 accent-sky" />
             <span>
-              Anonyme <span className="block text-xs text-muted">Votre nom n&apos;est pas enregistré ; vous ne pourrez pas suivre ce REX.</span>
+              Anonyme <span className="block text-xs text-muted">Ton nom n&apos;est pas enregistré ; tu ne pourras pas suivre ce REX.</span>
             </span>
           </label>
           <SubmitButton pending="Envoi…">Envoyer</SubmitButton>
@@ -562,12 +562,12 @@ async function QuizAdmin({ cat, page, search }: { cat?: string; page?: string; s
   return (
     <div className="space-y-5">
       <p className="text-sm text-muted">
-        Chaque membre reçoit 3 questions par jour, tirées parmi les questions actives ({activeCount}). Vérifiez chaque
+        Chaque membre reçoit 3 questions par jour, tirées parmi les questions actives ({activeCount}). Vérifie chaque
         réponse avec les documents de référence (VAC, AIP, manuels de vol) : le quiz sert à apprendre.
       </p>
       {error && (
         <p className="rounded-lg bg-wait-soft px-4 py-3 text-sm text-wait">
-          La base n&apos;est pas à jour : exécutez la dernière mise à jour dans Supabase pour gérer les questions.
+          La base n&apos;est pas à jour : exécute la dernière mise à jour dans Supabase pour gérer les questions.
         </p>
       )}
 

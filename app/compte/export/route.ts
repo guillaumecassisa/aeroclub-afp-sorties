@@ -39,7 +39,7 @@ export async function GET() {
     export: {
       date: new Date().toISOString(),
       site: process.env.NEXT_PUBLIC_SITE_URL || "",
-      note: "Données personnelles vous concernant enregistrées sur le site du club (RGPD, art. 15 et 20).",
+      note: "Données personnelles te concernant enregistrées sur le site du club (RGPD, art. 15 et 20).",
     },
     compte: {
       email_de_connexion: user.email,

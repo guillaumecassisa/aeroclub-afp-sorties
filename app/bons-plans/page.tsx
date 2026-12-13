@@ -23,7 +23,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
       <Banner ok={sp.ok} erreur={sp.erreur} />
       <h1 className="text-2xl font-bold tracking-tight text-navy-2">Bons plans aérodromes</h1>
       <p className="mb-4 text-sm text-muted">
-        Restaurants, avitaillement, hébergement, visites… partagés par les membres du club. Cliquez sur un terrain pour voir ses
+        Restaurants, avitaillement, hébergement, visites… partagés par les membres du club. Clique sur un terrain pour voir ses
         bons plans.
       </p>
       <TipsExplorer tips={tips} meId={me.id} admin={me.role === "admin"} initialIcao={sp.ad ?? null} />

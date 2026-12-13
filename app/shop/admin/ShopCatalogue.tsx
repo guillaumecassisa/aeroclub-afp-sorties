@@ -48,7 +48,7 @@ export function ShopCatalogue({ items }: { items: ShopItem[] }) {
       )}
 
       {items.length === 0 && !showNew ? (
-        <div className="card p-6 text-center text-muted">Aucun article. Ajoutez-en un !</div>
+        <div className="card p-6 text-center text-muted">Aucun article. Ajoutes-en un !</div>
       ) : (
         <div className="space-y-6">
           {Object.entries(grouped).map(([cat, catItems]) => (

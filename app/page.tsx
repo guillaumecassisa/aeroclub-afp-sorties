@@ -322,7 +322,7 @@ export default async function Page({
             <span className="pill bg-paper text-muted">Questions du jour</span>
           </div>
           {topQuiz.length === 0 ? (
-            <p className="px-4 py-6 text-sm text-muted">Personne n&apos;a encore répondu. À vous de jouer !</p>
+            <p className="px-4 py-6 text-sm text-muted">Personne n&apos;a encore répondu. À toi de jouer !</p>
           ) : (
             <ul className="divide-y divide-line">
               {topQuiz.map((m, i) => (

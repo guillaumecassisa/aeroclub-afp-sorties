@@ -11,7 +11,7 @@ export default function Page() {
   return (
     <AuthCardClient title="Mot de passe oublié">
       <p className="mb-4 text-sm text-muted">
-        Indiquez l&apos;email de votre compte : vous recevrez un lien pour choisir un nouveau mot de passe.
+        Indique l&apos;email de ton compte : tu recevras un lien pour choisir un nouveau mot de passe.
       </p>
       <form onSubmit={keepValues(action)} className="space-y-4">
         <div>

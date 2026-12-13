@@ -109,8 +109,8 @@ export function CrewBoard({
   return (
     <div className={`space-y-3 ${pending ? "pointer-events-none opacity-60" : ""}`} aria-busy={pending}>
       <p className="text-xs text-muted">
-        Glissez une personne de la liste d&apos;attente vers un avion, d&apos;un avion à l&apos;autre, ou sur quelqu&apos;un pour
-        échanger vos places. {pending && <strong className="text-navy-2">Enregistrement…</strong>}
+        Glisse une personne de la liste d&apos;attente vers un avion, d&apos;un avion à l&apos;autre, ou sur quelqu&apos;un pour
+        échanger leurs places. {pending && <strong className="text-navy-2">Enregistrement…</strong>}
       </p>
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="grid gap-4 sm:grid-cols-2 lg:col-span-2">

@@ -48,7 +48,7 @@ export function SuggestionButton() {
                 <h2 id="suggestion-title" className="text-lg font-bold text-navy-2">
                   💡 Une idée pour l&apos;espace membre ?
                 </h2>
-                <p className="text-sm text-muted">Une amélioration, une nouvelle fonction, quelque chose qui ne marche pas : dites-le au bureau.</p>
+                <p className="text-sm text-muted">Une amélioration, une nouvelle fonction, quelque chose qui ne marche pas : dis-le au bureau.</p>
               </div>
               <button type="button" onClick={() => setOpen(false)} className="rounded-full px-2 text-xl leading-none text-muted hover:text-ink" aria-label="Fermer">
                 ×
@@ -83,7 +83,7 @@ export function SuggestionButton() {
                   rows={5}
                   autoFocus
                   className="field"
-                  placeholder="Votre suggestion…"
+                  placeholder="Ta suggestion…"
                 />
                 {state?.error && <p className="rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">{state.error}</p>}
                 <button type="submit" className="btn-primary w-full" disabled={busy}>

@@ -36,7 +36,7 @@ export default async function Page({
       <div className="mb-6">
         <h1 className="text-2xl font-bold tracking-tight text-navy-2">🔧 Flotte – Maintenance</h1>
         <p className="mt-1 text-sm text-muted">
-          Gérez la disponibilité des avions. Les avions indisponibles n'apparaissent pas dans les réservations.
+          Gère la disponibilité des avions. Les avions indisponibles n'apparaissent pas dans les réservations.
         </p>
       </div>
 

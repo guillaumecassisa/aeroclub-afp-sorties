@@ -94,7 +94,7 @@ export function CarnetClient({ entries, fleet, today }: { entries: LogEntry[]; f
       <div className="card hidden overflow-hidden md:block">
         <div className="flex flex-wrap items-center gap-2 border-b border-line px-3 py-1.5">
           {pager}
-          <span className="ml-auto text-xs text-muted">Saisie dans la ligne vide en bas de la dernière page, comme sur votre carnet.</span>
+          <span className="ml-auto text-xs text-muted">Saisie dans la ligne vide en bas de la dernière page, comme sur ton carnet.</span>
         </div>
         <table className="w-full table-fixed border-collapse text-[11px]">
           <colgroup>
@@ -170,7 +170,7 @@ export function CarnetClient({ entries, fleet, today }: { entries: LogEntry[]; f
         </table>
         <p className="border-t border-line px-3 py-1.5 text-[11px] text-muted">
           Je certifie que les informations de ce carnet sont exactes. · Dates JJ/MM/AAAA, heures et durées HH:MM. La durée totale se
-          calcule depuis les heures bloc et se reporte en SE et en CDB : déplacez-la en DC pour un vol en double commande.
+          calcule depuis les heures bloc et se reporte en SE et en CDB : déplace-la en DC pour un vol en double commande.
         </p>
       </div>
 

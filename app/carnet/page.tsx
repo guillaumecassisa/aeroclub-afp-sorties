@@ -27,7 +27,7 @@ export default async function Page() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-navy-2">📒 Mon carnet de vol</h1>
           <p className="text-sm text-muted">
-            Vos vols et votre expérience récente pour garder les privilèges de votre licence. Carnet personnel : vous seul y avez accès.
+            Tes vols et ton expérience récente pour garder les privilèges de ta licence. Carnet personnel : toi seul y as accès.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

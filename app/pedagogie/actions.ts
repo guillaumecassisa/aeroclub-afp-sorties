@@ -123,7 +123,7 @@ export async function submitRex(formData: FormData) {
   const title = text(formData, "title", 200);
   const description = text(formData, "description", 5000);
   const occurred = String(formData.get("occurred_on") ?? "").trim();
-  if (!title || !description) back("rex", "erreur", "Indiquez un titre et décrivez ce qui s'est passé.");
+  if (!title || !description) back("rex", "erreur", "Indique un titre et décris ce qui s'est passé.");
   if (occurred && !/^\d{4}-\d{2}-\d{2}$/.test(occurred)) back("rex", "erreur", "Date invalide.");
 
   const supabase = await createClient();
@@ -144,8 +144,8 @@ export async function submitRex(formData: FormData) {
     "rex",
     "ok",
     anonymous
-      ? "Merci ! Votre REX anonyme est transmis au chef pilote et au responsable conformité."
-      : "Merci ! Votre REX est transmis au chef pilote et au responsable conformité ; vous suivez son statut ci-dessous.",
+      ? "Merci ! Ton REX anonyme est transmis au chef pilote et au responsable conformité."
+      : "Merci ! Ton REX est transmis au chef pilote et au responsable conformité ; tu suis son statut ci-dessous.",
   );
 }
 
@@ -178,14 +178,14 @@ export async function saveQuizQuestion(id: number | null, formData: FormData) {
   };
   if (!v.question || !v.option_a || !v.option_b || !v.option_c || !v.option_d)
     back("quiz", "erreur", "La question et les quatre réponses sont obligatoires.", quizRet(formData));
-  if (!["a", "b", "c", "d"].includes(v.correct)) back("quiz", "erreur", "Indiquez la bonne réponse.", quizRet(formData));
+  if (!["a", "b", "c", "d"].includes(v.correct)) back("quiz", "erreur", "Indique la bonne réponse.", quizRet(formData));
   if (!QUIZ_CATEGORIES[v.category]) v.category = "general";
   const supabase = await createClient();
   const { data, error } = id
     ? await supabase.from("quiz_questions").update(v).eq("id", id).select("id")
     : await supabase.from("quiz_questions").insert(v).select("id");
   if (error) back("quiz", "erreur", error.message, quizRet(formData));
-  if (!data?.length) back("quiz", "erreur", "La base n'est pas à jour : exécutez la mise à jour n°33 dans Supabase.", quizRet(formData));
+  if (!data?.length) back("quiz", "erreur", "La base n'est pas à jour : exécute la mise à jour n°33 dans Supabase.", quizRet(formData));
   back("quiz", "ok", id ? "Question enregistrée." : "Question ajoutée au quiz.", quizRet(formData));
 }
 
@@ -203,7 +203,7 @@ export async function deleteQuizQuestion(id: number, formData?: FormData) {
   const supabase = await createClient();
   const { data, error } = await supabase.from("quiz_questions").delete().eq("id", id).select("id");
   if (error?.code === "23503")
-    back("quiz", "erreur", "Des membres ont déjà répondu à cette question : utilisez « Retirer du quiz » pour garder leur historique.", quizRet(formData));
+    back("quiz", "erreur", "Des membres ont déjà répondu à cette question : utilise « Retirer du quiz » pour garder leur historique.", quizRet(formData));
   if (error) back("quiz", "erreur", error.message, quizRet(formData));
   if (!data?.length) back("quiz", "erreur", "Suppression impossible : la base n'est pas à jour (mise à jour n°33).", quizRet(formData));
   back("quiz", "ok", "Question supprimée.", quizRet(formData));

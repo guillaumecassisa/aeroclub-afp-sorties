@@ -169,7 +169,7 @@ export function TipsExplorer({
       {adding && (
         <form action={addTip} className="card mb-4 grid gap-3 border-l-4 border-l-navy-2 p-5 sm:grid-cols-2">
           <p className="text-sm text-muted sm:col-span-2">
-            Choisissez le terrain dans la liste ou cliquez sur un petit point de la carte.
+            Choisis le terrain dans la liste ou clique sur un petit point de la carte.
           </p>
           <label className="block">
             <span className="label">Aérodrome</span>
@@ -236,7 +236,7 @@ export function TipsExplorer({
         <div className={view === "carte" ? "" : "hidden"}>
           <div ref={mapEl} className="z-0 h-[480px] w-full overflow-hidden rounded-lg border border-line bg-paper lg:h-[600px]" />
           <p className="mt-2 text-center text-xs text-muted">
-            <span className="mr-1 inline-block h-2.5 w-2.5 rounded-full bg-navy-2 align-middle" /> un point = un terrain · cliquez pour
+            <span className="mr-1 inline-block h-2.5 w-2.5 rounded-full bg-navy-2 align-middle" /> un point = un terrain · clique pour
             voir ses bons plans
           </p>
         </div>
@@ -248,8 +248,8 @@ export function TipsExplorer({
             ) : (
               <div className="card p-6 text-sm text-muted">
                 {fields.length === 0
-                  ? "Aucun bon plan pour le moment : ajoutez le premier !"
-                  : "Choisissez un terrain sur la carte pour voir ses bons plans."}
+                  ? "Aucun bon plan pour le moment : ajoute le premier !"
+                  : "Choisis un terrain sur la carte pour voir ses bons plans."}
               </div>
             )}
           </div>

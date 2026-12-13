@@ -482,7 +482,7 @@ export function FlightBoard({
             {shown.length === 0 ? (
               <div className="p-6 text-center text-xs text-muted">
                 Aucun vol partagé pour le moment.<br />
-                <span className="font-medium">Proposez le premier !</span>
+                <span className="font-medium">Propose le premier !</span>
               </div>
             ) : (
               <div className="space-y-2 p-2">

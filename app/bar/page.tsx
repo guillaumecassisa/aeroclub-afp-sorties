@@ -56,7 +56,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-navy-2">Bar du club</h1>
-          <p className="text-sm text-muted">Choisissez une boisson ou un snack pour l&apos;ajouter à votre ardoise. Réglée chaque mois auprès du trésorier.</p>
+          <p className="text-sm text-muted">Choisis une boisson ou un snack pour l&apos;ajouter à ton ardoise. Réglée chaque mois auprès du trésorier.</p>
         </div>
         {isTreasurer(me) && (
           <Link href="/bar/tresorerie" className="btn-secondary">
@@ -148,7 +148,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           </ul>
         )}
         <p className="border-t border-line bg-paper px-5 py-2 text-xs text-muted">
-          Une erreur ? Vous pouvez annuler une saisie pendant 30 minutes. Au-delà, voyez le trésorier.
+          Une erreur ? Tu peux annuler une saisie pendant 30 minutes. Au-delà, vois avec le trésorier.
         </p>
       </section>
 

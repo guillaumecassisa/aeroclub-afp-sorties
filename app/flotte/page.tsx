@@ -36,7 +36,7 @@ export default async function Page() {
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-navy-2">Flotte du club</h1>
-          <p className="text-sm text-muted">Choisissez un avion pour consulter sa documentation : manuel de vol, check-lists, centrage…</p>
+          <p className="text-sm text-muted">Choisis un avion pour consulter sa documentation : manuel de vol, check-lists, centrage…</p>
         </div>
         <div className="flex flex-wrap gap-2">
           {canManageDocs(me) && (

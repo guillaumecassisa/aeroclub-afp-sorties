@@ -149,7 +149,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
                   </p>
                 </div>
                 {m.id === me.id ? (
-                  <span className="text-xs text-muted">Un autre administrateur doit traiter votre demande.</span>
+                  <span className="text-xs text-muted">Un autre administrateur doit traiter ta demande.</span>
                 ) : (
                   <form action={anonymizeMember.bind(null, m.id)}>
                     <SubmitButton
@@ -227,7 +227,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
                         className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper py-1 pr-1 pl-3 text-sm text-ink"
                       >
                         {nameOf(m)}
-                        {m.id === me.id && <span className="text-xs text-muted">(vous)</span>}
+                        {m.id === me.id && <span className="text-xs text-muted">(toi)</span>}
                         {locked ? (
                           <span className="px-1.5" />
                         ) : (
@@ -268,7 +268,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold text-ink">
                   {m.full_name || "(sans nom)"}{" "}
-                  {m.id === me.id && <span className="text-xs font-normal text-muted">(vous)</span>}
+                  {m.id === me.id && <span className="text-xs font-normal text-muted">(toi)</span>}
                 </p>
                 <p className="truncate text-xs text-muted">{m.email}</p>
               </div>

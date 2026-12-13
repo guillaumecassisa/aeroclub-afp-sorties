@@ -90,7 +90,7 @@ export default async function Page({
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-navy-2">🛍️ Le shop</h1>
           <p className="text-sm text-muted">
-            Vêtements et accessoires aux couleurs du club. Commandez, récupérez au club.
+            Vêtements et accessoires aux couleurs du club. Commande, récupère au club.
           </p>
         </div>
       </div>
@@ -99,7 +99,7 @@ export default async function Page({
         <div className="card mb-5 border-l-4 border-l-wait bg-wait-soft p-4">
           <p className="font-bold text-navy-2">🚧 Le shop sera bientôt disponible</p>
           <p className="text-sm text-ink">
-            Découvrez déjà les articles : les commandes ouvriront prochainement.
+            Découvre déjà les articles : les commandes ouvriront prochainement.
           </p>
         </div>
       )}

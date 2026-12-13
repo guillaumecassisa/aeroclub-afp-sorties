@@ -34,7 +34,7 @@ export async function QuizResults({ meId }: { meId: string }) {
       )}
 
       {total === 0 ? (
-        <p className="text-sm text-muted">Vous n&apos;avez pas encore répondu aux questions du jour : elles s&apos;affichent sur la page d&apos;accueil.</p>
+        <p className="text-sm text-muted">Tu n&apos;as pas encore répondu aux questions du jour : elles s&apos;affichent sur la page d&apos;accueil.</p>
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Stat value={String(correct)} label="bonnes réponses" />

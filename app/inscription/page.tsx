@@ -44,7 +44,7 @@ export default function Page() {
           <FormMessage state={state} />
           <SubmitButton busy={busy} pending="Création…" className="btn-primary w-full">Créer mon compte</SubmitButton>
           <p className="text-xs text-muted">
-            Votre compte devra être validé par un administrateur du club avant de pouvoir vous inscrire aux sorties.
+            Ton compte devra être validé par un administrateur du club avant de pouvoir t&apos;inscrire aux sorties.
           </p>
         </form>
       )}

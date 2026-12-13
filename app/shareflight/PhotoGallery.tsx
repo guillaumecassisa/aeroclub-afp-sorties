@@ -39,7 +39,7 @@ export function PhotoGallery({ photos, meId, admin }: { photos: FlightPhoto[]; m
   }, [open, close, move]);
 
   if (photos.length === 0) {
-    return <div className="card p-8 text-center text-muted">Aucune photo pour le moment : soyez le premier à partager la vôtre !</div>;
+    return <div className="card p-8 text-center text-muted">Aucune photo pour le moment : sois le premier à partager la tienne !</div>;
   }
 
   const p = open === null ? null : photos[open];

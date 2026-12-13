@@ -74,7 +74,7 @@ export default async function Page({
           <p className="mt-1 text-sm text-muted">Données manquantes : {missing.join(", ")}.</p>
           <p className="mt-1 text-sm text-muted">
             {manager
-              ? "Complétez-les ci-dessous à partir du manuel de vol et de la dernière fiche de pesée."
+              ? "Complète-les ci-dessous à partir du manuel de vol et de la dernière fiche de pesée."
               : "Un administrateur ou le responsable maintenance doit les renseigner à partir du manuel de vol et de la fiche de pesée."}
           </p>
         </div>

@@ -156,7 +156,7 @@ function Dashboard({ data }: { data: Data }) {
           <Kpi value={String(unitsYear)} label={`articles vendus en ${now.year}`} />
           <Kpi
             value={withCost.length ? euros(marginYear) : "—"}
-            label={withCost.length ? `marge ${now.year} (articles avec prix d'achat)` : "marge : renseignez les prix d'achat"}
+            label={withCost.length ? `marge ${now.year} (articles avec prix d'achat)` : "marge : renseigne les prix d'achat"}
           />
         </div>
       </section>
@@ -507,7 +507,7 @@ async function Stock({ data }: { data: Data }) {
 
       <p className="text-sm text-muted">
         <b>Réservé</b> : quantités des commandes en cours (pas encore remises). Le stock baisse automatiquement quand une
-        commande est remise au membre. Utilisez <b>Entrée</b> à la réception d&apos;une livraison et <b>Inventaire</b>{" "}
+        commande est remise au membre. Utilise <b>Entrée</b> à la réception d&apos;une livraison et <b>Inventaire</b>{" "}
         pour corriger après un comptage.
       </p>
 
@@ -571,7 +571,7 @@ async function Stock({ data }: { data: Data }) {
       })}
       {byItem.size === 0 && (
         <div className="card p-6 text-center text-muted">
-          Aucun article suivi en stock. Activez le suivi dans le catalogue (« Suivre le stock de cet article »).
+          Aucun article suivi en stock. Active le suivi dans le catalogue (« Suivre le stock de cet article »).
         </div>
       )}
 
@@ -622,7 +622,7 @@ function ComingSoonCard({ settings, ret }: { settings: ShopSettings; ret: string
         <p className="text-sm text-muted">
           {on
             ? "Les membres voient les articles et leurs photos, marqués « Bientôt disponible », mais aucune commande n'est possible."
-            : "Activez le filigrane pour présenter le catalogue sans permettre d'acheter (préparation, rupture, inventaire…)."}
+            : "Active le filigrane pour présenter le catalogue sans permettre d'acheter (préparation, rupture, inventaire…)."}
         </p>
       </div>
       <form action={setComingSoon.bind(null, !on)} className="flex flex-wrap items-center gap-2">

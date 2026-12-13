@@ -35,7 +35,7 @@ export async function updateProfile(_: FormState, formData: FormData): Promise<F
   if (!rawName) return { error: "Le nom est obligatoire." };
   const full_name = formatFullName(rawName);
   const { supabase, user } = await currentUser();
-  if (!user) return { error: "Session expirée, reconnectez-vous." };
+  if (!user) return { error: "Session expirée, reconnecte-toi." };
 
   const { error } = await supabase
     .from("profiles")
@@ -55,12 +55,12 @@ export async function updateProfile(_: FormState, formData: FormData): Promise<F
 /** Reçoit une image déjà redimensionnée par le navigateur (JPEG ~320 px). */
 export async function uploadAvatar(_: FormState, formData: FormData): Promise<FormState> {
   const file = formData.get("avatar");
-  if (!(file instanceof File) || file.size === 0) return { error: "Choisissez une photo." };
+  if (!(file instanceof File) || file.size === 0) return { error: "Choisis une photo." };
   if (!file.type.startsWith("image/")) return { error: "Le fichier doit être une image." };
   if (file.size > 2 * 1024 * 1024) return { error: "Image trop lourde (2 Mo maximum)." };
 
   const { supabase, user } = await currentUser();
-  if (!user) return { error: "Session expirée, reconnectez-vous." };
+  if (!user) return { error: "Session expirée, reconnecte-toi." };
 
   const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
   const path = `${user.id}/${Date.now()}.${ext}`;
@@ -80,7 +80,7 @@ export async function uploadAvatar(_: FormState, formData: FormData): Promise<Fo
 
 export async function removeAvatar(): Promise<FormState> {
   const { supabase, user } = await currentUser();
-  if (!user) return { error: "Session expirée, reconnectez-vous." };
+  if (!user) return { error: "Session expirée, reconnecte-toi." };
   await supabase.from("profiles").update({ avatar_url: null }).eq("id", user.id);
   await removeOldAvatars(supabase, user.id, null);
   revalidatePath("/", "layout");
@@ -101,7 +101,7 @@ async function removeOldAvatars(
 export async function saveReleases(_: FormState, formData: FormData): Promise<FormState> {
   const wanted = new Set(formData.getAll("type").map((t) => String(t).trim()).filter(Boolean));
   const { supabase, user } = await currentUser();
-  if (!user) return { error: "Session expirée, reconnectez-vous." };
+  if (!user) return { error: "Session expirée, reconnecte-toi." };
 
   const { data: current, error: readErr } = await supabase
     .from("pilot_types")
@@ -135,14 +135,14 @@ export async function saveReleases(_: FormState, formData: FormData): Promise<Fo
 export async function updateWeight(_: FormState, formData: FormData): Promise<FormState> {
   const raw = String(formData.get("weight_kg") ?? "").trim().replace(",", ".");
   const { supabase, user } = await currentUser();
-  if (!user) return { error: "Session expirée, reconnectez-vous." };
+  if (!user) return { error: "Session expirée, reconnecte-toi." };
   if (!raw) {
     const { error } = await supabase.from("pilot_weights").delete().eq("user_id", user.id);
     if (error) return { error: error.message };
     return { ok: "Poids effacé." };
   }
   const w = Number(raw);
-  if (!Number.isFinite(w) || w < 20 || w > 250) return { error: "Indiquez un poids entre 20 et 250 kg." };
+  if (!Number.isFinite(w) || w < 20 || w > 250) return { error: "Indique un poids entre 20 et 250 kg." };
   const { error } = await supabase
     .from("pilot_weights")
     .upsert({ user_id: user.id, weight_kg: Math.round(w * 10) / 10, updated_at: new Date().toISOString() });

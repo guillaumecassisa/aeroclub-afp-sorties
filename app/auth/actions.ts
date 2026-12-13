@@ -22,10 +22,10 @@ function safeNext(next: FormDataEntryValue | null) {
 function translate(message: string) {
   const m = message.toLowerCase();
   if (m.includes("invalid login")) return "Email ou mot de passe incorrect.";
-  if (m.includes("email not confirmed")) return "Confirmez d'abord votre adresse email (lien reçu par email).";
+  if (m.includes("email not confirmed")) return "Confirme d'abord ton adresse email (lien reçu par email).";
   if (m.includes("already registered")) return "Un compte existe déjà avec cet email.";
   if (m.includes("password should be")) return "Mot de passe trop court (8 caractères minimum).";
-  if (m.includes("rate limit")) return "Trop de tentatives, réessayez dans quelques minutes.";
+  if (m.includes("rate limit")) return "Trop de tentatives, réessaie dans quelques minutes.";
   return message;
 }
 
@@ -55,10 +55,10 @@ export async function signup(_: FormState, formData: FormData): Promise<FormStat
   const phone = String(formData.get("phone") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
-  if (!full_name) return { error: "Indiquez vos nom et prénom." };
+  if (!full_name) return { error: "Indique tes nom et prénom." };
   if (password.length < 8) return { error: "Mot de passe trop court (8 caractères minimum)." };
   if (formData.get("consent") !== "on")
-    return { error: "Merci d'accepter la politique de confidentialité pour créer votre compte." };
+    return { error: "Merci d'accepter la politique de confidentialité pour créer ton compte." };
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
@@ -75,7 +75,7 @@ export async function signup(_: FormState, formData: FormData): Promise<FormStat
   if (data.user?.identities?.length) await notifyNewSignup(full_name, email);
   if (data.session) redirect("/en-attente"); // confirmation email désactivée côté Supabase
   return {
-    ok: "Compte créé ! Cliquez sur le lien reçu par email pour confirmer votre adresse. Un administrateur du club validera ensuite votre compte.",
+    ok: "Compte créé ! Clique sur le lien reçu par email pour confirmer ton adresse. Un administrateur du club validera ensuite ton compte.",
   };
 }
 

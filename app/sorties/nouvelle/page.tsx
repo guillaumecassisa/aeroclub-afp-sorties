@@ -27,7 +27,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
       </h1>
       {!organizer && (
         <p className="mb-6 text-sm text-muted">
-          Votre proposition sera publiée après validation par un instructeur ou un administrateur.
+          Ta proposition sera publiée après validation par un instructeur ou un administrateur.
         </p>
       )}
       <OutingForm

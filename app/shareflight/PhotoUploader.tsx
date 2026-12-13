@@ -45,7 +45,7 @@ export function PhotoUploader({ meId, clubAircraft }: { meId: string; clubAircra
         const blob = await shrink(f);
         out.push({ id: `${Date.now()}-${Math.random()}`, blob, preview: URL.createObjectURL(blob) });
       } catch {
-        setMsg({ error: `« ${f.name} » est illisible : essayez une photo en JPEG ou PNG.` });
+        setMsg({ error: `« ${f.name} » est illisible : essaie une photo en JPEG ou PNG.` });
       }
     }
     setPicked((cur) => [...cur, ...out]);
@@ -96,7 +96,7 @@ export function PhotoUploader({ meId, clubAircraft }: { meId: string; clubAircra
   if (!open) {
     return (
       <div className="flex flex-wrap items-center gap-3">
-        <p className="text-sm text-muted">Une belle nav, un paysage, un coucher de soleil ? Partagez vos photos de vol avec le club.</p>
+        <p className="text-sm text-muted">Une belle nav, un paysage, un coucher de soleil ? Partage tes photos de vol avec le club.</p>
         <button type="button" className="btn-primary ml-auto" onClick={() => setOpen(true)}>
           📷 Partager des photos
         </button>

@@ -25,8 +25,8 @@ export default async function Page() {
         </Link>
         <h1 className="mt-1 text-2xl font-bold tracking-tight text-navy-2">📥 Importer mes vols</h1>
         <p className="text-sm text-muted">
-          Ajoutez d&apos;un coup tous vos vols exportés d&apos;Aerogest (ou d&apos;un tableur) au format CSV. Vous vérifiez les colonnes et
-          l&apos;aperçu avant l&apos;import ; les vols déjà présents dans votre carnet sont ignorés.
+          Ajoute d&apos;un coup tous tes vols exportés d&apos;Aerogest (ou d&apos;un tableur) au format CSV. Tu vérifies les colonnes et
+          l&apos;aperçu avant l&apos;import ; les vols déjà présents dans ton carnet sont ignorés.
         </p>
       </div>
       <ImportClient existing={existing} models={models} />

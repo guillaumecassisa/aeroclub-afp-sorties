@@ -83,7 +83,7 @@ export function DocUploader({ aircraftId }: { aircraftId: string }) {
     <section className="card mt-8 border-t-[3px] border-t-navy-2 p-5">
       <h2 className="font-bold text-navy-2">Ajouter des documents</h2>
       <p className="mt-0.5 text-sm text-muted">
-        PDF, images, documents… jusqu&apos;à 50 Mo par fichier. Vous pouvez en sélectionner plusieurs à la fois, puis ajuster le
+        PDF, images, documents… jusqu&apos;à 50 Mo par fichier. Tu peux en sélectionner plusieurs à la fois, puis ajuster le
         titre et la catégorie de chacun avant l&apos;envoi.
       </p>
 

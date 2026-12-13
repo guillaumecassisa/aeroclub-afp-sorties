@@ -22,7 +22,7 @@ export async function addConsumption(productId: string, productName: string, for
   const supabase = await createClient();
   const { error } = await supabase.rpc("add_consumption", { p_product: productId, p_quantity: quantity });
   if (error) back("/bar", "erreur", error.message);
-  back("/bar", "ok", `${quantity} × ${productName} ajouté${quantity > 1 ? "s" : ""} à votre ardoise. Santé !`);
+  back("/bar", "ok", `${quantity} × ${productName} ajouté${quantity > 1 ? "s" : ""} à ton ardoise. Santé !`);
 }
 
 export async function cancelConsumption(id: string, returnTo: string) {

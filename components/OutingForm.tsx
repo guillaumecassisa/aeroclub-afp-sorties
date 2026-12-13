@@ -71,14 +71,14 @@ export function OutingForm({
   const pickPoster = async (file: File | undefined) => {
     setPosterError(null);
     if (!file) return;
-    if (!file.type.startsWith("image/")) return setPosterError("Choisissez une image (JPEG, PNG…).");
+    if (!file.type.startsWith("image/")) return setPosterError("Choisis une image (JPEG, PNG…).");
     try {
       const blob = await shrinkImage(file);
       setPoster(blob);
       setPosterRemoved(false);
       setPosterPreview(URL.createObjectURL(blob));
     } catch {
-      setPosterError("Image illisible : essayez une photo en JPEG ou PNG.");
+      setPosterError("Image illisible : essaie une photo en JPEG ou PNG.");
     }
   };
 
@@ -181,9 +181,9 @@ export function OutingForm({
         </div>
         {noDate && (
           <p className="rounded-lg bg-wait-soft px-3 py-2 text-sm text-ink">
-            📌 <strong>Pas encore de date ?</strong> Laissez « {isFlight ? "Départ" : "Début"} » vide : l&apos;événement sera
+            📌 <strong>Pas encore de date ?</strong> Laisse « {isFlight ? "Départ" : "Début"} » vide : l&apos;événement sera
             publié comme <strong>projet, date à définir</strong>. Les membres pourront s&apos;inscrire pour montrer leur
-            intérêt, et vous fixerez la date plus tard avec « Modifier » (les membres en seront prévenus).
+            intérêt, et tu fixeras la date plus tard avec « Modifier » (les membres en seront prévenus).
           </p>
         )}
         <div>
@@ -248,7 +248,7 @@ export function OutingForm({
           </div>
           {fleet.length === 0 ? (
             <p className="mt-3 text-sm text-muted">
-              Aucun avion dans la flotte. <Link href="/maintenance" className="text-sky underline">Ajoutez-en un</Link> d&apos;abord.
+              Aucun avion dans la flotte. <Link href="/maintenance" className="text-sky underline">Ajoutes-en un</Link> d&apos;abord.
             </p>
           ) : (
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -291,7 +291,7 @@ export function OutingForm({
                   value={effectiveMine}
                   onChange={(e) => setMyAircraft(e.target.value)}
                 >
-                  {chosen.length === 0 && <option value="">Sélectionnez d&apos;abord un avion</option>}
+                  {chosen.length === 0 && <option value="">Sélectionne d&apos;abord un avion</option>}
                   {chosen.map((a) => (
                     <option key={a.id} value={a.id}>
                       {a.registration} ({byId.get(a.id)?.model})
@@ -325,7 +325,7 @@ export function OutingForm({
               placeholder="Illimité"
             />
             <p className="mt-1 text-xs text-muted">
-              Laissez vide si le nombre n&apos;est pas limité. Sinon, les inscrits au-delà passent en liste d&apos;attente.
+              Laisse vide si le nombre n&apos;est pas limité. Sinon, les inscrits au-delà passent en liste d&apos;attente.
             </p>
           </div>
         </fieldset>
@@ -346,7 +346,7 @@ export function OutingForm({
               <span className="block text-xs text-muted">
                 {isFlight
                   ? "Chaque inscrit peut ajouter une personne qui ne pilote pas (nom et poids). Elle prend un siège libre et une participation pourra lui être demandée."
-                  : "Chaque inscrit peut annoncer jusqu'à 5 accompagnants : vous connaissez le nombre exact de personnes. Ils comptent dans les places."}
+                  : "Chaque inscrit peut annoncer jusqu'à 5 accompagnants : tu connais le nombre exact de personnes. Ils comptent dans les places."}
               </span>
             </span>
           </label>

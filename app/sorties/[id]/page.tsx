@@ -110,7 +110,7 @@ export default async function Page({
             )}
             {!approved && o.is_organizer && (
               <form action={withdrawProposal.bind(null, id)}>
-                <SubmitButton className="btn-danger" pending="…" confirm="Retirer votre proposition ?">
+                <SubmitButton className="btn-danger" pending="…" confirm="Retirer ta proposition ?">
                   Retirer la proposition
                 </SubmitButton>
               </form>
@@ -146,7 +146,7 @@ export default async function Page({
             </>
           ) : (
             <p className="text-sm text-ink">
-              Votre proposition attend la validation d&apos;un instructeur ou d&apos;un administrateur. Vous pouvez encore la modifier.
+              Ta proposition attend la validation d&apos;un instructeur ou d&apos;un administrateur. Tu peux encore la modifier.
             </p>
           )}
         </div>
@@ -173,8 +173,8 @@ export default async function Page({
             <Info label={isFlight ? "Départ" : "Date"} value={formatDateTime(o.departure_at)} />
             {project && (
               <p className="rounded-lg bg-wait-soft px-3 py-2 text-ink">
-                📌 C&apos;est un projet : la date sera fixée plus tard. Inscrivez-vous dès maintenant pour montrer votre intérêt,
-                vous serez prévenu(e) quand la date sera décidée.
+                📌 C&apos;est un projet : la date sera fixée plus tard. Inscris-toi dès maintenant pour montrer ton intérêt,
+                tu seras prévenu(e) quand la date sera décidée.
               </p>
             )}
             {o.return_at && <Info label="Retour" value={formatDateTime(o.return_at)} />}
@@ -220,12 +220,12 @@ export default async function Page({
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <p className="text-sm text-ink">
                     {mine.status === "confirmed"
-                      ? "Votre place est confirmée."
-                      : `Vous êtes en liste d'attente (position ${o.waitlist.find((w) => w.registration_id === mine.id)?.position ?? "?"}). Vous serez prévenu par email si une place se libère.`}
+                      ? "Ta place est confirmée."
+                      : `Tu es en liste d'attente (position ${o.waitlist.find((w) => w.registration_id === mine.id)?.position ?? "?"}). Tu seras prévenu par email si une place se libère.`}
                   </p>
                   {!started && (
                     <form action={cancelRegistration.bind(null, id, mine.id, true)}>
-                      <SubmitButton className="btn-secondary text-danger" pending="…" confirm="Annuler votre inscription ?">
+                      <SubmitButton className="btn-secondary text-danger" pending="…" confirm="Annuler ton inscription ?">
                         Se désinscrire
                       </SubmitButton>
                     </form>
@@ -236,14 +236,14 @@ export default async function Page({
                 <GuestBox o={o} isFlight={isFlight} outingId={id} />
               )}
               {mine ? null : isMeOrganizerOnboard ? (
-                <p className="text-sm text-muted">Vous êtes à bord en tant qu&apos;organisateur.</p>
+                <p className="text-sm text-muted">Tu es à bord en tant qu&apos;organisateur.</p>
               ) : canRegister ? (
                 <form action={registerSelf.bind(null, id)} className="flex flex-wrap items-center justify-between gap-3">
                   <p className="text-sm text-muted">
                     {free === 0
-                      ? "C'est complet : vous serez placé en liste d'attente."
+                      ? "C'est complet : tu seras placé en liste d'attente."
                       : project
-                        ? "Montrez votre intérêt : places attribuées dans l'ordre d'inscription."
+                        ? "Montre ton intérêt : places attribuées dans l'ordre d'inscription."
                         : "Places attribuées dans l'ordre d'inscription."}
                   </p>
                   <SubmitButton pending="Inscription…">
@@ -460,7 +460,7 @@ function GuestBox({ o, isFlight, outingId }: { o: OutingDetail; isFlight: boolea
         {g ? (
           <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
             <p className="text-ink">
-              Votre accompagnant : <strong>{g.name}</strong>
+              Ton accompagnant : <strong>{g.name}</strong>
               {g.weight_kg != null && <> ({g.weight_kg} kg)</>} —{" "}
               {g.status === "confirmed" ? "place confirmée" : "en liste d'attente"}.
             </p>
@@ -482,7 +482,7 @@ function GuestBox({ o, isFlight, outingId }: { o: OutingDetail; isFlight: boolea
             </div>
             <SubmitButton className="btn-secondary" pending="…">Ajouter</SubmitButton>
             <p className="w-full text-xs text-muted">
-              Il/elle prend un siège libre, après vous. Le poids sert au calcul de masse et centrage. Une participation pourra être demandée.
+              Il/elle prend un siège libre, après toi. Le poids sert au calcul de masse et centrage. Une participation pourra être demandée.
             </p>
           </form>
         )}

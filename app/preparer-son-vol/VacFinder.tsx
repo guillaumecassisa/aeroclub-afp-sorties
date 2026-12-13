@@ -68,7 +68,7 @@ export function VacFinder({ favorites }: { favorites: string[] }) {
         </p>
       </div>
       <p className="mt-1 text-sm text-muted">
-        Cherchez un terrain par code OACI ou par nom : la carte en vigueur s&apos;ouvre en PDF (texte et cartes de
+        Cherche un terrain par code OACI ou par nom : la carte en vigueur s&apos;ouvre en PDF (texte et cartes de
         l&apos;atterrissage à vue), toujours à jour du dernier cycle.
       </p>
 
@@ -118,7 +118,7 @@ export function VacFinder({ favorites }: { favorites: string[] }) {
 
       <p className="mt-4 text-xs text-muted">
         Source : <a href={`https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_${airacFolder(cycle)}/Atlas-VAC/FR/VACProduitPartie.htm`} target="_blank" rel="noopener noreferrer" className="underline">atlas VAC du SIA</a>.
-        Les terrains privés ou ULM sans carte dans l&apos;AIP ne s&apos;ouvrent pas. Vérifiez toujours les NOTAM et SUP AIP
+        Les terrains privés ou ULM sans carte dans l&apos;AIP ne s&apos;ouvrent pas. Vérifie toujours les NOTAM et SUP AIP
         avant le vol.
       </p>
     </section>

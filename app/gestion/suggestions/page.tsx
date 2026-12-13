@@ -48,7 +48,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
 
       {error && (
         <p className="mb-4 rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">
-          La boîte à idées n&apos;est pas encore installée dans la base : exécutez la mise à jour n°49 (supabase/migration-49-suggestions.sql) dans Supabase.
+          La boîte à idées n&apos;est pas encore installée dans la base : exécute la mise à jour n°49 (supabase/migration-49-suggestions.sql) dans Supabase.
         </p>
       )}
 

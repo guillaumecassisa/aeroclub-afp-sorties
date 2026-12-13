@@ -71,7 +71,7 @@ export function BulkImport({ fleet, existing }: { fleet: { id: string; registrat
           : !aircraftId
             ? reg
               ? `${reg} n'est pas dans la flotte`
-              : "Avion non reconnu : choisissez-le"
+              : "Avion non reconnu : choisis-le"
             : undefined,
     };
   }
@@ -183,8 +183,8 @@ export function BulkImport({ fleet, existing }: { fleet: { id: string; registrat
         <span className="text-3xl" aria-hidden>
           📦
         </span>
-        <span className="mt-2 font-semibold text-navy-2">Glissez ici vos archives .zip ou vos fichiers</span>
-        <span className="text-sm text-muted">ou cliquez pour les choisir (plusieurs à la fois)</span>
+        <span className="mt-2 font-semibold text-navy-2">Glisse ici tes archives .zip ou tes fichiers</span>
+        <span className="text-sm text-muted">ou clique pour les choisir (plusieurs à la fois)</span>
         <input
           ref={input}
           type="file"
@@ -215,7 +215,7 @@ export function BulkImport({ fleet, existing }: { fleet: { id: string; registrat
               {busy ? "Envoi en cours…" : `Envoyer ${selected.length} document${selected.length > 1 ? "s" : ""}`}
             </button>
           </div>
-          {busy && <p className="mt-1 text-xs text-muted">Gardez cette page ouverte jusqu&apos;à la fin de l&apos;envoi.</p>}
+          {busy && <p className="mt-1 text-xs text-muted">Garde cette page ouverte jusqu&apos;à la fin de l&apos;envoi.</p>}
 
           <div className="mt-3 overflow-x-auto">
             <table className="w-full min-w-[720px] text-sm">

@@ -46,7 +46,7 @@ export function RecapBand({ r, licenceForm }: { r: Recap; licenceForm: React.Rea
             <p className="mt-1 text-xs text-ink">
               LAPL : 10 h CDB depuis la délivrance (FCL.105.A) :{" "}
               {r.lapl.picSinceIssue == null ? (
-                <span className="text-muted">indiquez la date de délivrance</span>
+                <span className="text-muted">indique la date de délivrance</span>
               ) : r.lapl.picSinceIssue >= 600 ? (
                 <b className="text-ok">✓ {hm(r.lapl.picSinceIssue)}</b>
               ) : (
@@ -79,7 +79,7 @@ export function RecapBand({ r, licenceForm }: { r: Recap; licenceForm: React.Rea
               </p>
             </>
           ) : (
-            <p className="text-xs text-muted">Cochez « Qualification vol de nuit » ci-dessus si vous l&apos;avez obtenue.</p>
+            <p className="text-xs text-muted">Coche « Qualification vol de nuit » ci-dessus si tu l&apos;as obtenue.</p>
           )}
           <p className="mt-1 text-xs text-ink">
             Expérience de nuit : <b>{hm(n.total)}</b> · {n.landingsTotal} atterrissage{n.landingsTotal > 1 ? "s" : ""}
@@ -107,12 +107,12 @@ export function RecapBand({ r, licenceForm }: { r: Recap; licenceForm: React.Rea
               label="Prorogation SEP par l'expérience · FCL.740.A"
               status={r.sep.ok ? "✓ Conditions remplies" : "Conditions à compléter"}
               tone={r.sep.ok ? "ok" : "navy"}
-              extra={r.sep.expiry ? `du ${frDate(r.sep.window.from)} au ${frDate(r.sep.window.to)} (échéance ${frDate(r.sep.expiry)})` : "sur les 12 derniers mois : indiquez l'échéance de votre SEP"}
+              extra={r.sep.expiry ? `du ${frDate(r.sep.window.from)} au ${frDate(r.sep.window.to)} (échéance ${frDate(r.sep.expiry)})` : "sur les 12 derniers mois : indique l'échéance de ta SEP"}
             />
             <Checks checks={r.sep.checks} cols="2xl:grid-cols-4" />
             <p className="mt-1 text-[10.5px] text-muted">
               Dans les 12 mois avant l&apos;échéance : 12 h dont 6 h CDB, 12 décollages et atterrissages, 1 h d&apos;entraînement avec un
-              instructeur (compté sur les heures en double commande) ; sinon contrôle de compétence. À vérifier avec votre FI / examinateur.
+              instructeur (compté sur les heures en double commande) ; sinon contrôle de compétence. À vérifier avec ton FI / examinateur.
             </p>
           </Card>
         )}
@@ -141,7 +141,7 @@ export function RecapBand({ r, licenceForm }: { r: Recap; licenceForm: React.Rea
               ))}
             </ul>
           ) : (
-            <p className="mt-1 text-xs text-muted">Renseignez les lieux de départ et d&apos;arrivée de vos vols.</p>
+            <p className="mt-1 text-xs text-muted">Renseigne les lieux de départ et d&apos;arrivée de tes vols.</p>
           )}
         </div>
         <div className="min-w-0">
@@ -168,7 +168,7 @@ export function RecapBand({ r, licenceForm }: { r: Recap; licenceForm: React.Rea
               ))}
             </ul>
           ) : (
-            <p className="mt-1 text-xs text-muted">Renseignez l&apos;immatriculation de vos vols.</p>
+            <p className="mt-1 text-xs text-muted">Renseigne l&apos;immatriculation de tes vols.</p>
           )}
         </div>
       </div>

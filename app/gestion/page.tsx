@@ -68,7 +68,7 @@ export default async function Page() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-navy-2">Gestion du club</h1>
-        <p className="text-sm text-muted">Les outils correspondant à vos fonctions.</p>
+        <p className="text-sm text-muted">Les outils correspondant à tes fonctions.</p>
       </div>
       {tiles.map((g) => (
         <section key={g.section}>

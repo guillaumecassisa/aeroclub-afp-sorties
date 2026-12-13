@@ -35,7 +35,7 @@ const FUNCTION_MSG: Record<string, [string, string]> = {
 
 async function applyFunction(userId: string, fn: string, value: boolean) {
   await requireAdmin();
-  if (!userId || !FUNCTION_MSG[fn]) redirect(`/droits?erreur=${encodeURIComponent("Choisissez un membre et une fonction.")}`);
+  if (!userId || !FUNCTION_MSG[fn]) redirect(`/droits?erreur=${encodeURIComponent("Choisis un membre et une fonction.")}`);
   const supabase = await createClient();
   const { data: p } = await supabase.from("profiles").select("full_name, email").eq("id", userId).maybeSingle();
   const { error } = await supabase.rpc("set_function", { p_user: userId, p_function: fn, p_value: value });
@@ -43,7 +43,7 @@ async function applyFunction(userId: string, fn: string, value: boolean) {
   revalidatePath("/", "layout");
   if (error) {
     const msg = /set_function|schema cache/i.test(error.message)
-      ? "La base n'est pas à jour : exécutez le fichier « mise-a-jour-complete.sql » dans Supabase."
+      ? "La base n'est pas à jour : exécute le fichier « mise-a-jour-complete.sql » dans Supabase."
       : error.message;
     redirect(`/droits?erreur=${encodeURIComponent(msg)}`);
   }
@@ -75,7 +75,7 @@ export async function anonymizeMember(userId: string) {
   if (photos?.length) await supabase.storage.from("documents").remove(photos.map((f) => `photos/${userId}/${f.name}`));
   redirect(
     `/droits?ok=${encodeURIComponent(
-      `Données personnelles de ${p?.full_name || "ce membre"} effacées. Dernière étape : supprimez son identifiant de connexion dans Supabase (Authentication → Users).`,
+      `Données personnelles de ${p?.full_name || "ce membre"} effacées. Dernière étape : supprime son identifiant de connexion dans Supabase (Authentication → Users).`,
     )}`,
   );
 }

@@ -98,7 +98,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       {docs.length === 0 && (
         <div className="card mt-4 p-8 text-center text-muted">
           Aucun document pour cet avion pour le moment.
-          {manager && " Ajoutez-en avec le formulaire ci-dessous."}
+          {manager && " Ajoutes-en avec le formulaire ci-dessous."}
         </div>
       )}
 

@@ -127,9 +127,9 @@ export async function saveOuting(_prev: FormState, formData: FormData): Promise<
 
   if (!title) return { error: "Le titre est obligatoire." };
   // Sans date de départ : projet « date à définir », la date sera fixée plus tard
-  if (!departure_at && return_at) return { error: "Indiquez la date de départ avant la date de retour, ou laissez les deux vides." };
+  if (!departure_at && return_at) return { error: "Indique la date de départ avant la date de retour, ou laisse les deux vides." };
   if (departure_at && return_at && return_at < departure_at) return { error: "Le retour doit être après le départ." };
-  if (kind === "vol" && aircraft.length === 0) return { error: "Sélectionnez au moins un avion." };
+  if (kind === "vol" && aircraft.length === 0) return { error: "Sélectionne au moins un avion." };
   if (max !== null && (!Number.isInteger(max) || max < 1)) return { error: "Le nombre de places doit être un entier positif." };
 
   // Un projet sans date qui reçoit sa date : les membres en seront prévenus
@@ -214,7 +214,7 @@ export async function registerSelf(outingId: string) {
   const { data, error } = await supabase.rpc("register_for_outing", { p_outing: outingId });
   if (error) back(outingId, "erreur", error.message);
   const res = data as { status: string; waitlist_position: number | null };
-  if (res.status === "confirmed") back(outingId, "ok", "Vous êtes inscrit : votre place est confirmée.");
+  if (res.status === "confirmed") back(outingId, "ok", "Tu es inscrit : ta place est confirmée.");
 
   // En attente alors qu'il reste des sièges : aucun avion compatible avec ses lâchers
   const { data: o } = await supabase.rpc("get_outing", { p_id: outingId });
@@ -224,16 +224,16 @@ export async function registerSelf(outingId: string) {
     outingId,
     "ok",
     free
-      ? `Vous êtes en liste d'attente (position ${res.waitlist_position}) : il reste des sièges, mais sur des avions où vous n'êtes pas lâché et sans instructeur à bord. ` +
-          "Vérifiez vos lâchers dans « Mon compte » ; vous serez placé automatiquement dès qu'un siège compatible se libère ou qu'un instructeur rejoint un avion."
-      : `C'est complet : vous êtes en liste d'attente (position ${res.waitlist_position}). Vous serez prévenu par email si une place se libère.`,
+      ? `Tu es en liste d'attente (position ${res.waitlist_position}) : il reste des sièges, mais sur des avions où tu n'es pas lâché et sans instructeur à bord. ` +
+          "Vérifie tes lâchers dans « Mon compte » ; tu seras placé automatiquement dès qu'un siège compatible se libère ou qu'un instructeur rejoint un avion."
+      : `C'est complet : tu es en liste d'attente (position ${res.waitlist_position}). Tu seras prévenu par email si une place se libère.`,
   );
 }
 
 export async function addMember(outingId: string, formData: FormData) {
   await requireMember();
   const userId = String(formData.get("user_id") ?? "");
-  if (!userId) back(outingId, "erreur", "Choisissez un membre.");
+  if (!userId) back(outingId, "erreur", "Choisis un membre.");
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("register_for_outing", { p_outing: outingId, p_user: userId });
   if (error) back(outingId, "erreur", error.message);
@@ -259,7 +259,7 @@ export async function cancelRegistration(outingId: string, registrationId: strin
   back(
     outingId,
     "ok",
-    (self ? "Vous êtes désinscrit." : "Participant retiré.") +
+    (self ? "Tu es désinscrit." : "Participant retiré.") +
       (promoted.length ? ` ${promoted.join(", ")} passe de la liste d'attente aux participants.` : ""),
   );
 }
@@ -291,7 +291,7 @@ export async function withdrawProposal(outingId: string) {
 export async function reviewOuting(outingId: string, approve: boolean, formData: FormData) {
   await requireMember();
   const reason = String(formData.get("reason") ?? "").trim() || null;
-  if (!approve && !reason) back(outingId, "erreur", "Indiquez le motif du refus pour le proposant.");
+  if (!approve && !reason) back(outingId, "erreur", "Indique le motif du refus pour le proposant.");
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("review_outing", { p_id: outingId, p_approve: approve, p_reason: reason });
   if (error) back(outingId, "erreur", error.message);
@@ -312,7 +312,7 @@ export async function moveCrew(outingId: string, formData: FormData) {
   await requireMember();
   const who = String(formData.get("who") ?? "");
   const target = String(formData.get("target") ?? "");
-  if (!who || !target) back(outingId, "erreur", "Choisissez un avion.");
+  if (!who || !target) back(outingId, "erreur", "Choisis un avion.");
   // target = "<aircraft_id>" (place libre) ou "<aircraft_id>|<registration_id ou organizer>" (échange)
   const [aircraftId, withWho] = target.split("|");
   const supabase = await createClient();
@@ -334,7 +334,7 @@ export async function addGuest(outingId: string, formData: FormData) {
   const name = String(formData.get("guest_name") ?? "").trim().slice(0, 120);
   const wRaw = String(formData.get("guest_weight") ?? "").trim().replace(",", ".");
   const weight = wRaw ? Number(wRaw) : null;
-  if (!name) back(outingId, "erreur", "Indiquez le nom de votre accompagnant.");
+  if (!name) back(outingId, "erreur", "Indique le nom de ton accompagnant.");
   if (weight !== null && (!Number.isFinite(weight) || weight < 2 || weight > 250)) back(outingId, "erreur", "Poids invalide.");
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("add_guest", { p_outing: outingId, p_name: name, p_weight: weight });
@@ -347,7 +347,7 @@ export async function addGuest(outingId: string, formData: FormData) {
     "ok",
     res.status === "confirmed"
       ? `${name} a une place. Une participation pourra lui être demandée.`
-      : `${name} est en liste d'attente : il/elle aura une place dès qu'un siège se libère (et si vous en avez une).`,
+      : `${name} est en liste d'attente : il/elle aura une place dès qu'un siège se libère (et si tu en as une).`,
   );
 }
 
@@ -365,8 +365,8 @@ export async function setGuestCount(outingId: string, formData: FormData) {
     outingId,
     "ok",
     n === 0
-      ? "Vous venez seul(e) : c'est noté."
-      : `C'est noté : vous venez avec ${n} accompagnant${n > 1 ? "s" : ""}` +
+      ? "Tu viens seul(e) : c'est noté."
+      : `C'est noté : tu viens avec ${n} accompagnant${n > 1 ? "s" : ""}` +
           (res.waitlist ? ` (${res.waitlist} en liste d'attente faute de place).` : "."),
   );
 }
@@ -375,7 +375,7 @@ export async function setGuestCount(outingId: string, formData: FormData) {
 export async function placeWaitlisted(outingId: string, registrationId: string, formData: FormData) {
   await requireMember();
   const aircraftId = String(formData.get("aircraft") ?? "");
-  if (!aircraftId) back(outingId, "erreur", "Choisissez un avion.");
+  if (!aircraftId) back(outingId, "erreur", "Choisis un avion.");
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("place_waitlisted", { p_registration: registrationId, p_aircraft: aircraftId });
   if (error) back(outingId, "erreur", error.message);
@@ -395,7 +395,7 @@ export async function deleteOuting(outingId: string) {
   revalidatePath("/sorties");
   if (error) {
     const msg = /delete_outing/.test(error.message)
-      ? "La suppression n'est pas encore installée dans la base : exécutez la mise à jour n°50 dans Supabase."
+      ? "La suppression n'est pas encore installée dans la base : exécute la mise à jour n°50 dans Supabase."
       : error.message;
     redirect(`/sorties?erreur=${encodeURIComponent(msg)}`);
   }

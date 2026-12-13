@@ -68,7 +68,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
 
       <Section
         title="Types d'avions sur lesquels je suis lâché"
-        subtitle="Cochez chaque type d'avion sur lequel vous êtes lâché. Lors des sorties, vous n'êtes placé dans un avion que si vous êtes lâché sur son type ou si un instructeur est à bord."
+        subtitle="Coche chaque type d'avion sur lequel tu es lâché. Lors des sorties, tu n'es placé dans un avion que si tu es lâché sur son type ou si un instructeur est à bord."
       >
         <div id="lachers" className="scroll-mt-24">
           <ReleasesForm types={types} released={released} />
@@ -77,7 +77,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
 
       <Section
         title="Mon poids"
-        subtitle="Facultatif. Il sert uniquement à répartir les équipages dans les avions lors des sorties (masse et centrage). Il n'est visible ni dans l'annuaire ni par les autres membres : seul l'instructeur référent d'une sortie à laquelle vous êtes inscrit peut le consulter pour l'organisation finale."
+        subtitle="Facultatif. Il sert uniquement à répartir les équipages dans les avions lors des sorties (masse et centrage). Il n'est visible ni dans l'annuaire ni par les autres membres : seul l'instructeur référent d'une sortie à laquelle tu es inscrit peut le consulter pour l'organisation finale."
       >
         <WeightForm weight={weight} />
       </Section>
@@ -86,8 +86,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         <div id="emails" className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-ink">
             {emailsOn
-              ? "Vous recevez un email à chaque nouvel événement publié (sortie avion, activité, soirée…)."
-              : "Vous ne recevez pas les emails annonçant les nouveaux événements."}
+              ? "Tu reçois un email à chaque nouvel événement publié (sortie avion, activité, soirée…)."
+              : "Tu ne reçois pas les emails annonçant les nouveaux événements."}
           </p>
           <form action={setEventEmails.bind(null, !emailsOn)}>
             <SubmitButton className={emailsOn ? "btn-secondary" : "btn-primary"} pending="…">
@@ -96,20 +96,20 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           </form>
         </div>
         <p className="mt-2 text-xs text-muted">
-          Les emails liés à vos inscriptions (place confirmée, annulation…) restent toujours envoyés.
+          Les emails liés à tes inscriptions (place confirmée, annulation…) restent toujours envoyés.
         </p>
       </Section>
 
       <Section
         title="Mes données personnelles"
-        subtitle="Vous gardez la main sur vos données : consultation, correction, visibilité et suppression (RGPD)."
+        subtitle="Tu gardes la main sur tes données : consultation, correction, visibilité et suppression (RGPD)."
       >
         <div id="donnees" className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-ink">
               {phoneShown
-                ? "Votre téléphone est visible des membres dans l'annuaire."
-                : "Votre téléphone est masqué dans l'annuaire (les organisateurs d'un événement le voient toujours)."}
+                ? "Ton téléphone est visible des membres dans l'annuaire."
+                : "Ton téléphone est masqué dans l'annuaire (les organisateurs d'un événement le voient toujours)."}
             </p>
             <form action={setPhoneVisibility.bind(null, !phoneShown)}>
               <SubmitButton className="btn-secondary" pending="…">
@@ -120,8 +120,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
             <p className="text-sm text-ink">
               {inRanking
-                ? "Vous pouvez apparaître dans l'« Équipage de l'année » (top 3 du bar : prénom et nombre de consommations, jamais les montants)."
-                : "Vous n'apparaissez pas dans l'« Équipage de l'année »."}
+                ? "Tu peux apparaître dans l'« Équipage de l'année » (top 3 du bar : prénom et nombre de consommations, jamais les montants)."
+                : "Tu n'apparais pas dans l'« Équipage de l'année »."}
             </p>
             <form action={setBarRankingVisibility.bind(null, !inRanking)}>
               <SubmitButton className="btn-secondary" pending="…">
@@ -130,7 +130,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
             </form>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-            <p className="text-sm text-ink">Télécharger toutes les données que le site conserve sur vous.</p>
+            <p className="text-sm text-ink">Télécharger toutes les données que le site conserve sur toi.</p>
             <a href="/compte/export" className="btn-secondary" download>
               Télécharger mes données
             </a>
@@ -140,17 +140,17 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
               {deletionAsked ? (
                 <span className="font-semibold text-wait">
                   Demande de suppression envoyée le {new Date(me.deletion_requested_at!).toLocaleDateString("fr-FR")}. Un
-                  administrateur va effacer vos données personnelles.
+                  administrateur va effacer tes données personnelles.
                 </span>
               ) : (
-                "Supprimer mon compte : vos données personnelles seront effacées par un administrateur. L'historique comptable (bar) est conservé de façon anonyme."
+                "Supprimer mon compte : tes données personnelles seront effacées par un administrateur. L'historique comptable (bar) est conservé de façon anonyme."
               )}
             </p>
             <form action={requestDeletion.bind(null, !deletionAsked)}>
               <SubmitButton
                 className={deletionAsked ? "btn-secondary" : "btn-danger"}
                 pending="…"
-                confirm={deletionAsked ? undefined : "Demander la suppression de votre compte et de vos données personnelles ?"}
+                confirm={deletionAsked ? undefined : "Demander la suppression de ton compte et de tes données personnelles ?"}
               >
                 {deletionAsked ? "Annuler ma demande" : "Demander la suppression"}
               </SubmitButton>
@@ -181,7 +181,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           </div>
         </div>
         <p className="mt-2 text-xs text-muted">
-          Vous ne voyez que vos propres consommations. Seuls le trésorier et les administrateurs du club ont accès aux comptes de tous les membres.
+          Tu ne vois que tes propres consommations. Seuls le trésorier et les administrateurs du club ont accès aux comptes de tous les membres.
         </p>
       </Section>
 

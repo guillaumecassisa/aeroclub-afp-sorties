@@ -56,7 +56,7 @@ export async function saveMb(aircraftId: string, formData: FormData) {
 export async function copyTypeData(aircraftId: string, formData: FormData) {
   if (!canManageFleet(await requireMember())) back(aircraftId, "erreur", "Modification réservée aux administrateurs et responsables maintenance.");
   const from = String(formData.get("from") ?? "");
-  if (!from) back(aircraftId, "erreur", "Choisissez l'avion à copier.");
+  if (!from) back(aircraftId, "erreur", "Choisis l'avion à copier.");
   const supabase = await createClient();
   const { data: src } = await supabase.from("aircraft_mb").select("*").eq("aircraft_id", from).maybeSingle();
   if (!src) back(aircraftId, "erreur", "Cet avion n'a pas de données à copier.");
@@ -82,5 +82,5 @@ export async function copyTypeData(aircraftId: string, formData: FormData) {
     .select("aircraft_id");
   if (error) back(aircraftId, "erreur", error.message);
   if (!data?.length) back(aircraftId, "erreur", "Modification réservée aux administrateurs et responsables maintenance.");
-  back(aircraftId, "ok", "Données du type copiées. Vérifiez la masse et le moment à vide de CET avion (fiche de pesée).");
+  back(aircraftId, "ok", "Données du type copiées. Vérifie la masse et le moment à vide de CET avion (fiche de pesée).");
 }

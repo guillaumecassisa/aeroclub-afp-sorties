@@ -18,7 +18,7 @@ export async function MeteoSection() {
     <section id="meteo" className="scroll-mt-28">
       <h2 className="text-xl font-bold tracking-tight text-navy-2">Météo {HOME_ICAO}</h2>
       <p className="mb-4 text-sm text-muted">
-        Observation, prévisions et NOTAM autour de {HOME_AIRFIELD}. Information indicative : consultez toujours le briefing
+        Observation, prévisions et NOTAM autour de {HOME_AIRFIELD}. Information indicative : consulte toujours le briefing
         officiel avant le vol.
       </p>
 
@@ -102,7 +102,7 @@ export async function MeteoSection() {
           </div>
         ) : (
           <p className="mt-2 text-sm text-muted">
-            NOTAM indisponibles pour le moment. Consultez le briefing officiel SOFIA pour {NOTAM_LOCATIONS.join(", ")}.
+            NOTAM indisponibles pour le moment. Consulte le briefing officiel SOFIA pour {NOTAM_LOCATIONS.join(", ")}.
           </p>
         )}
       </section>

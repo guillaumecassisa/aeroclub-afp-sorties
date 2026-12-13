@@ -48,7 +48,7 @@ export async function publishFlight(formData: FormData) {
     comment,
   });
   if (error) back("erreur", error.message);
-  back("ok", `Votre vol ${dep.icao} → ${arr.icao} le ${fmtDate(dateStr)} est publié !`);
+  back("ok", `Ton vol ${dep.icao} → ${arr.icao} le ${fmtDate(dateStr)} est publié !`);
 }
 
 /** Rejoindre un vol (s'inscrire comme passager) */
@@ -64,7 +64,7 @@ export async function joinFlight(shareId: string, message: string) {
     .single();
   if (!share) back("erreur", "Vol introuvable.");
   if (share.status !== "open") back("erreur", "Ce vol n'est plus ouvert.");
-  if (share.pilot_id === me.id) back("erreur", "Vous êtes le pilote de ce vol.");
+  if (share.pilot_id === me.id) back("erreur", "Tu es le pilote de ce vol.");
 
   const { count } = await supabase
     .from("flight_share_seats")
@@ -77,9 +77,9 @@ export async function joinFlight(shareId: string, message: string) {
     member_id: me.id,
     message: message.trim().slice(0, 300) || null,
   });
-  if (error?.code === "23505") back("erreur", "Vous êtes déjà inscrit sur ce vol.");
+  if (error?.code === "23505") back("erreur", "Tu es déjà inscrit sur ce vol.");
   if (error) back("erreur", error.message);
-  back("ok", "Vous êtes inscrit sur ce vol !");
+  back("ok", "Tu es inscrit sur ce vol !");
 }
 
 /** Quitter un vol (passager se désinscrit) */
@@ -92,7 +92,7 @@ export async function leaveFlight(shareId: string) {
     .eq("share_id", shareId)
     .eq("member_id", me.id);
   if (error) back("erreur", error.message);
-  back("ok", "Vous êtes désinscrit du vol.");
+  back("ok", "Tu es désinscrit du vol.");
 }
 
 /** Clore ou annuler un vol (pilote ou admin) */

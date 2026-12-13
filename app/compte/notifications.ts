@@ -11,7 +11,7 @@ export async function setEventEmails(value: boolean) {
   if (error) redirect(`/compte?erreur=${encodeURIComponent(error.message)}#emails`);
   redirect(
     `/compte?ok=${encodeURIComponent(
-      value ? "Vous recevrez un email à chaque nouvel événement." : "Vous ne recevrez plus d'email pour les nouveaux événements.",
+      value ? "Tu recevras un email à chaque nouvel événement." : "Tu ne recevras plus d'email pour les nouveaux événements.",
     )}#emails`,
   );
 }

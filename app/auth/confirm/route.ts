@@ -24,6 +24,6 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(`${origin}${dest}`);
   }
   return NextResponse.redirect(
-    `${origin}/connexion?erreur=${encodeURIComponent("Lien invalide ou expiré. Réessayez.")}`,
+    `${origin}/connexion?erreur=${encodeURIComponent("Lien invalide ou expiré. Réessaie.")}`,
   );
 }

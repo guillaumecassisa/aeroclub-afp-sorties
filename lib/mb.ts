@@ -128,7 +128,7 @@ export function compute(d: MbData, loads: number[], fuelL: number, tripL: number
     problems.push(
       tripL > 0
         ? `Masse à l'atterrissage ${f1(ldg.mass)} kg > masse max atterrissage ${d.mlw} kg.`
-        : `Masse au décollage au-dessus de la masse max à l'atterrissage (${d.mlw} kg) : indiquez le délestage prévu pour vérifier l'atterrissage.`,
+        : `Masse au décollage au-dessus de la masse max à l'atterrissage (${d.mlw} kg) : indique le délestage prévu pour vérifier l'atterrissage.`,
     );
   if (d.mzfw && zeroWing > Number(d.mzfw) + 1e-9)
     problems.push(`Masse sans carburant${wingMass || d.stations.some((s) => s.wing) ? " ni charge en aile" : ""} ${f1(zeroWing)} kg > maximum ${d.mzfw} kg.`);

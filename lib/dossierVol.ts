@@ -226,7 +226,7 @@ export async function buildDossierVol(opts: DossierOpts) {
   const mb = opts.mb;
   if (!mb) {
     font(9, "normal", GREY);
-    text("Non renseigné aujourd'hui pour cet avion : remplissez la page « Masse et centrage » puis téléchargez à nouveau le dossier.", M, y + 1, { maxWidth: CW });
+    text("Non renseigné aujourd'hui pour cet avion : remplis la page « Masse et centrage » puis télécharge à nouveau le dossier.", M, y + 1, { maxWidth: CW });
     y += 10;
   } else {
     const top = y;
@@ -338,7 +338,7 @@ export async function buildDossierVol(opts: DossierOpts) {
   const pf = opts.perf;
   if (!pf) {
     font(9, "normal", GREY);
-    text("Non renseigné aujourd'hui pour cet avion : remplissez la page « Performances » puis téléchargez à nouveau le dossier.", M, y + 1, { maxWidth: CW });
+    text("Non renseigné aujourd'hui pour cet avion : remplis la page « Performances » puis télécharge à nouveau le dossier.", M, y + 1, { maxWidth: CW });
     y += 10;
   } else {
     const c = pf.conditions;

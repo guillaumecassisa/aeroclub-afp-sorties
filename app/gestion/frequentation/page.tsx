@@ -71,7 +71,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
 
       {error && (
         <p className="mb-4 rounded-lg bg-danger-soft px-3 py-2 text-sm text-danger">
-          Le suivi de fréquentation n&apos;est pas encore installé dans la base : exécutez la mise à jour n°52
+          Le suivi de fréquentation n&apos;est pas encore installé dans la base : exécute la mise à jour n°52
           (supabase/migration-52-frequentation.sql) dans Supabase.
         </p>
       )}
