@@ -100,6 +100,10 @@ export function QuizPopup({ set, submitAnswer }: Props) {
     ? { a: q.option_a, b: q.option_b, c: q.option_c, d: q.option_d }
     : {};
 
+  // Les 3 questions du jour sont faites : plus de bouton ni de fenêtre jusqu'aux questions du lendemain
+  // (la fenêtre reste affichée juste après la dernière réponse, le temps de voir le score)
+  if (allDone && !open) return null;
+
   return (
     <>
       {/* Bouton flottant */}
@@ -184,7 +188,7 @@ export function QuizPopup({ set, submitAnswer }: Props) {
           <div className="mt-4 flex items-center justify-between gap-2">
             {allDone ? (
               <p className="text-sm font-semibold text-navy-2">
-                Score du jour : {score}/{total}. Revenez demain !
+                Score du jour : {score}/{total}. Reviens demain !
               </p>
             ) : (
               <span className="text-xs text-muted">{total - answeredCount} question(s) restante(s)</span>
