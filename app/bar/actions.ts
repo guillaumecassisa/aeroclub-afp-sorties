@@ -62,7 +62,7 @@ export async function toggleProduct(id: string, active: boolean) {
 }
 
 export async function saveProduct(id: string, _: FormState, formData: FormData): Promise<FormState> {
-  if (!isTreasurer(await requireMember())) return { error: "Réservé au trésorier." };
+  if (!isTreasurer(await requireMember())) return { error: "Réservé au trésorier et aux administrateurs." };
   const name = String(formData.get("name") ?? "").trim();
   const price = parseEuros(String(formData.get("price") ?? ""));
   // « En vente » n'est modifié que s'il fait partie du formulaire (sinon : Retirer / Remettre)
@@ -79,7 +79,7 @@ export async function saveProduct(id: string, _: FormState, formData: FormData):
 }
 
 export async function addProduct(_: FormState, formData: FormData): Promise<FormState> {
-  if (!isTreasurer(await requireMember())) return { error: "Réservé au trésorier." };
+  if (!isTreasurer(await requireMember())) return { error: "Réservé au trésorier et aux administrateurs." };
   const name = String(formData.get("name") ?? "").trim();
   const price = parseEuros(String(formData.get("price") ?? ""));
   const category = formData.get("category") === "snacks" ? "snacks" : "boissons";

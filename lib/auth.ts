@@ -84,12 +84,13 @@ export async function requireFleetManager(): Promise<Profile> {
   return profile;
 }
 
+/** Gestion du bar : trésorier et administrateurs (qui ont accès à tous les espaces) */
 export function isTreasurer(p: Profile | null) {
-  return !!p && p.role !== "pending" && !!p.is_treasurer;
+  return !!p && (p.role === "admin" || (p.role !== "pending" && !!p.is_treasurer));
 }
 
 export async function requireTreasurer(): Promise<Profile> {
   const profile = await requireMember();
-  if (!isTreasurer(profile)) redirect("/bar?erreur=" + encodeURIComponent("Accès réservé au trésorier."));
+  if (!isTreasurer(profile)) redirect("/bar?erreur=" + encodeURIComponent("Accès réservé au trésorier et aux administrateurs."));
   return profile;
 }

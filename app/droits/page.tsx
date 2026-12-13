@@ -22,7 +22,7 @@ const FUNCTIONS: Fn[] = [
   {
     key: "admin",
     label: "Administrateur",
-    text: "Tous les droits : gestion des droits, flotte, annonces, événements.",
+    text: "Tous les droits, dans tous les espaces : droits des membres, bar, flotte et maintenance, pédagogie, annonces, événements.",
     has: (m) => m.role === "admin",
   },
   {
@@ -40,7 +40,7 @@ const FUNCTIONS: Fn[] = [
   {
     key: "tresorier",
     label: "Trésorier",
-    text: "Seul à voir les consommations du bar de tous les membres ; gère les documents des avions.",
+    text: "Voit les consommations du bar de tous les membres (comme les administrateurs) ; gère les documents des avions.",
     has: (m) => !!m.is_treasurer,
   },
   {

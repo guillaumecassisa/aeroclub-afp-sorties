@@ -58,6 +58,7 @@ migration-47-carnet-licence.sql
 migration-48-reservoirs-ailes.sql
 migration-49-suggestions.sql
 migration-50-supprimer-evenement.sql
+migration-51-admin-tous-acces.sql
 "
 LAST=$(echo "$MIGRATIONS" | grep . | tail -1 | sed 's/migration-\([0-9]*\).*/\1/')
 

@@ -17,7 +17,7 @@ Toute personne ayant au moins une fonction est un **organisateur** : elle crée 
 | Trésorier | Admin | Organisateur + bar de tous les membres, règlements, prix, statistiques |
 | Resp. maintenance | Admin | Organisateur + disponibilité des avions, données de masse et centrage |
 | Chef pilote / Resp. conformité | Admin | Organisateur + publication dans l'Espace pédagogique, analyse des REX, questions du quiz |
-| Admin / Secrétaire | Admin | Tous les droits ci-dessous sauf ceux réservés au trésorier ; le secrétaire a les droits admin |
+| Admin / Secrétaire | Admin | Tous les droits ci-dessous, y compris le bar (trésorier) et la maintenance ; le secrétaire a les droits admin |
 
 Légende des colonnes : **Mb** membre · **Ins** instructeur · **Tré** trésorier · **Mnt** resp. maintenance ·
 **CP** chef pilote / resp. conformité · **Adm** admin / secrétaire.
@@ -90,15 +90,14 @@ Sortie avion : un membre non lâché sur le type d'avion n'y est placé que si u
 
 ## Bar, shop et statistiques
 
-Le bar de tous les membres est réservé au trésorier : un admin qui doit y accéder se fait aussi
-attribuer la fonction Trésorier. La gestion du shop est réservée aux admins.
+Le bar de tous les membres est réservé au trésorier et aux administrateurs (mise à jour n°51). La gestion du shop est réservée aux admins.
 
 | Action | Mb | Ins | Tré | Mnt | CP | Adm |
 |---|---|---|---|---|---|---|
 | Noter ses consommations, voir son ardoise | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Annuler sa consommation | 30 min | 30 min | ✓ (mois non réglé) | 30 min | 30 min | 30 min |
 | Noter une consommation pour un autre membre | — | — | ✓ | — | — | — |
-| Gestion du bar : tableau de bord, ardoises, relances, carte et prix, export Excel | — | — | ✓ | — | — | — |
+| Gestion du bar : tableau de bord, ardoises, relances, carte et prix, export Excel | — | — | ✓ | — | — | ✓ |
 | Statistiques (chiffre d'affaires) | — | — | ✓ | — | — | ✓ |
 | Commander au shop, voir ses commandes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Annuler sa commande tant qu'elle est en attente | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

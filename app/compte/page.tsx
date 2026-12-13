@@ -181,7 +181,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
           </div>
         </div>
         <p className="mt-2 text-xs text-muted">
-          Vous ne voyez que vos propres consommations. Seul le trésorier du club a accès aux comptes de tous les membres.
+          Vous ne voyez que vos propres consommations. Seuls le trésorier et les administrateurs du club ont accès aux comptes de tous les membres.
         </p>
       </Section>
 

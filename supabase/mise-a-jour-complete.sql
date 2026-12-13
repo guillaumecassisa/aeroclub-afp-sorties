@@ -1,5 +1,5 @@
 -- =====================================================================
---  MISE À JOUR COMPLÈTE (n°2 à n°50) d'une base existante.
+--  MISE À JOUR COMPLÈTE (n°2 à n°51) d'une base existante.
 --  Peut être relancée autant de fois que nécessaire : elle n'ajoute que ce qui
 --  manque et ne modifie aucune donnée saisie sur le site.
 --  Supabase > SQL Editor > New query > coller tout le fichier > Run.
@@ -9518,6 +9518,33 @@ grant execute on function public.delete_outing(uuid) to authenticated;
 
 select 'MISE A JOUR 50 OK' as resultat,
        exists (select 1 from pg_proc where proname = 'delete_outing') as fonction_delete_outing;
+
+
+-- =====================================================================
+-- migration-51-admin-tous-acces.sql
+-- =====================================================================
+-- =====================================================================
+--  Mise à jour n°51 : les administrateurs ont accès à tous les espaces
+--  Ils avaient déjà la flotte (maintenance), la pédagogie et les REX ;
+--  ils ont maintenant aussi la gestion du bar (ardoises de tous les membres,
+--  relances, carte et prix, règlements), comme le trésorier.
+--  Peut être exécutée plusieurs fois sans risque.
+--  À exécuter dans Supabase > SQL Editor > New query > Run.
+-- =====================================================================
+create or replace function public.is_treasurer()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select coalesce((select (is_treasurer or role = 'admin') and role <> 'pending'
+                   from public.profiles where id = auth.uid()), false)
+$$;
+revoke execute on function public.is_treasurer() from public, anon;
+grant execute on function public.is_treasurer() to authenticated;
+
+select 'MISE A JOUR 51 OK' as resultat;
 
 
 -- ===================== Vérification finale =====================
