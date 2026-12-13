@@ -70,7 +70,7 @@ export default async function Page() {
           <a href="/confidentialite" className="font-medium text-sky hover:underline">
             Politique de confidentialité
           </a>
-          . Conformément au RGPD, tu disposes d'un droit d'accès, de rectification et de suppression de tes données.
+          . Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données.
         </p>
       </Block>
 
