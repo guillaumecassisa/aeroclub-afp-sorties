@@ -6,7 +6,7 @@ import { SubmitButton } from "@/components/ui";
 import { Avatar } from "@/components/Avatar";
 import type { Profile } from "@/lib/types";
 import Link from "next/link";
-import { anonymizeMember, assignFunction, removeFunction, setRole } from "./actions";
+import { anonymizeMember, assignFunction, removeFunction, setRole, setMemberActive } from "./actions";
 import { MemberSearch } from "./MemberSearch";
 
 export const metadata: Metadata = { title: "Gestion des droits" };
@@ -72,7 +72,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const { data } = await supabase.from("profiles").select("*").order("full_name");
   const all = ((data ?? []) as Profile[]).filter((m) => !m.anonymized_at);
   const deletionRequests = all.filter((m) => m.deletion_requested_at);
-  const pending = all.filter((m) => m.role === "pending");
+  const pending = all.filter((m) => m.role === "pending" && !m.deactivated_at);
+  const deactivated = all.filter((m) => m.role === "pending" && m.deactivated_at);
   const members = all.filter((m) => m.role !== "pending");
   const q = (sp.q ?? "").trim().toLowerCase();
   const shown = q ? members.filter((m) => `${m.full_name} ${m.email}`.toLowerCase().includes(q)) : members;
@@ -120,6 +121,36 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
                   <input type="hidden" name="role" value="member" />
                   <SubmitButton pending="…" className="btn-primary py-1.5">
                     Valider le compte
+                  </SubmitButton>
+                </form>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Membres désactivés (cotisation…) */}
+      {deactivated.length > 0 && (
+        <section className="mb-6 rounded-lg border border-line bg-paper p-4">
+          <h2 className="mb-1 font-bold text-ink">
+            {deactivated.length} membre{deactivated.length > 1 ? "s" : ""} désactivé{deactivated.length > 1 ? "s" : ""}
+          </h2>
+          <p className="mb-3 text-xs text-muted">
+            Ils n&apos;ont plus accès à l&apos;espace membre. À la réactivation, ils retrouvent leur rôle et leurs fonctions.
+          </p>
+          <ul className="space-y-2">
+            {deactivated.map((m) => (
+              <li key={m.id} className="flex flex-wrap items-center gap-3 rounded-lg bg-white px-3 py-2.5">
+                <Avatar url={m.avatar_url} name={nameOf(m)} size="sm" />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-semibold text-ink">{m.full_name || "(sans nom)"}</p>
+                  <p className="truncate text-xs text-muted">
+                    {m.email} · désactivé le {new Date(m.deactivated_at!).toLocaleDateString("fr-FR", { timeZone: "Europe/Paris" })}
+                  </p>
+                </div>
+                <form action={setMemberActive.bind(null, m.id, true)}>
+                  <SubmitButton pending="…" className="btn-primary py-1.5">
+                    Réactiver
                   </SubmitButton>
                 </form>
               </li>
@@ -280,6 +311,17 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
                   </span>
                 ))}
               </div>
+              {m.id !== me.id && (
+                <form action={setMemberActive.bind(null, m.id, false)}>
+                  <SubmitButton
+                    pending="…"
+                    confirm={`Désactiver ${nameOf(m)} ? Il n'aura plus accès à l'espace membre (par exemple cotisation non à jour) jusqu'à sa réactivation. Ses données sont conservées.`}
+                    className="rounded-md px-2 py-1 text-xs font-medium text-muted hover:bg-danger-soft hover:text-danger"
+                  >
+                    Désactiver
+                  </SubmitButton>
+                </form>
+              )}
             </li>
           );
         })}

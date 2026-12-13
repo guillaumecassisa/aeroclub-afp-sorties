@@ -29,6 +29,7 @@ export type Profile = {
   show_phone?: boolean;
   deletion_requested_at?: string | null;
   anonymized_at?: string | null;
+  deactivated_at?: string | null; // désactivé par un admin (cotisation…)
   show_in_bar_ranking?: boolean;
 };
 

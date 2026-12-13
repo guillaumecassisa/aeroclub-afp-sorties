@@ -79,3 +79,25 @@ export async function anonymizeMember(userId: string) {
     )}`,
   );
 }
+
+/** Désactiver (cotisation non à jour…) ou réactiver l'accès d'un membre à l'espace membre */
+export async function setMemberActive(userId: string, active: boolean) {
+  await requireAdmin();
+  const supabase = await createClient();
+  const { data: p } = await supabase.from("profiles").select("full_name, email").eq("id", userId).maybeSingle();
+  const { error } = await supabase.rpc("set_member_active", { p_user: userId, p_active: active });
+  revalidatePath("/droits");
+  revalidatePath("/", "layout");
+  if (error) {
+    const msg = /set_member_active|schema cache/i.test(error.message)
+      ? "La base n'est pas à jour : exécute la mise à jour n°53 dans Supabase."
+      : error.message;
+    redirect(`/droits?erreur=${encodeURIComponent(msg)}`);
+  }
+  const name = p?.full_name || p?.email || "Le membre";
+  redirect(
+    `/droits?ok=${encodeURIComponent(
+      active ? `${name} est réactivé : il retrouve l'accès à l'espace membre.` : `${name} est désactivé : il n'a plus accès à l'espace membre.`,
+    )}`,
+  );
+}
