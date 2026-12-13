@@ -48,7 +48,7 @@ export default async function Page() {
             <strong>Activité</strong> : inscriptions aux événements, événements proposés, consommations et règlements du bar.
           </li>
           <li>
-            <strong>Technique</strong> : date de création du compte et de dernière connexion, cookies de session.
+            <strong>Technique</strong> : date de création du compte et de dernière connexion, cookies de session, pages consultées et temps passé dessus (mesure de fréquentation interne, voir ci-dessous).
           </li>
         </ul>
       </Block>
@@ -99,6 +99,7 @@ export default async function Page() {
           <li>Comptes du bar : durée légale de conservation des pièces comptables (10 ans), sous forme anonymisée après départ.</li>
           <li>Poids : jusqu&apos;à ce que vous l&apos;effaciez ou la suppression de votre compte.</li>
           <li>Journal des modifications (sécurité) : il ne contient aucune coordonnée personnelle.</li>
+          <li>Mesure de fréquentation (pages consultées, temps passé) : 13 mois, puis effacement automatique.</li>
         </ul>
       </Block>
 
@@ -126,7 +127,9 @@ export default async function Page() {
       <Block title="8. Cookies">
         <p>
           Le site utilise uniquement des cookies strictement nécessaires à votre connexion (session sécurisée). Ils sont exemptés
-          de consentement. Aucun cookie publicitaire, de réseau social ou de mesure d&apos;audience n&apos;est déposé.
+          de consentement. Aucun cookie publicitaire, de réseau social ou de mesure d&apos;audience n&apos;est déposé. Pour améliorer le site, le
+          club mesure lui-même, sans cookie ni service extérieur, les pages consultées par les membres connectés et le temps passé dessus :
+          les administrateurs n&apos;en voient que des totaux (nombre de vues, temps moyen par page), jamais le détail par membre.
         </p>
       </Block>
 

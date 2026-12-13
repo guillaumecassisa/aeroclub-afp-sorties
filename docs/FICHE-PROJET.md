@@ -96,3 +96,4 @@ Secrets GitHub (sauvegarde nocturne uniquement, jamais dans Vercel) : `SUPABASE_
 | 49 | Boîte à idées : suggestions des membres, traitées par les administrateurs (Gestion → Boîte à idées) |
 | 50 | Événements : suppression définitive d'un événement passé ou annulé par un administrateur |
 | 51 | Les administrateurs ont accès à tous les espaces, y compris la gestion du bar |
+| 52 | Fréquentation : pages vues et temps passé, statistiques pour les administrateurs (Gestion → Fréquentation) |

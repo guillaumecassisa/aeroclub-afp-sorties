@@ -34,6 +34,7 @@ export default async function Page() {
         { href: "/droits", icon: "👥", title: "Membres et droits", text: "Valider les comptes, attribuer les fonctions, demandes RGPD.", badge: pending + deletions },
         { href: "/infos-club", icon: "🏛️", title: "Informations du club", text: "Nom, adresse, directeur de publication : mentions légales." },
         { href: "/liens", icon: "🔗", title: "Liens utiles", text: "Liens affichés dans « Préparer son vol »." },
+        { href: "/gestion/frequentation", icon: "📈", title: "Fréquentation", text: "Pages les plus visitées et temps moyen passé dessus." },
         { href: "/gestion/suggestions", icon: "💡", title: "Boîte à idées", text: "Suggestions d'amélioration envoyées par les membres.", badge: newSuggestions },
         { href: "/journal", icon: "📜", title: "Journal des modifications", text: "Qui a changé quoi, et quand." },
         { href: "/sauvegarde", icon: "💾", title: "Sauvegarde", text: "Télécharger une copie complète des données." },
