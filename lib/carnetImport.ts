@@ -116,13 +116,13 @@ export function parseCsv(text: string): string[][] {
     } else if (ch === "\n" || ch === "\r") {
       if (ch === "\r" && text[i + 1] === "\n") i++;
       row.push(cell);
-      if (row.some((c) => c.trim())) rows.push(row.map((c) => c.trim()));
+      if (row.some((c) => cleanCell(c))) rows.push(row.map(cleanCell));
       row = [];
       cell = "";
     } else cell += ch;
   }
   row.push(cell);
-  if (row.some((c) => c.trim())) rows.push(row.map((c) => c.trim()));
+  if (row.some((c) => cleanCell(c))) rows.push(row.map(cleanCell));
   return rows;
 }
 
@@ -162,11 +162,24 @@ export function guessMapping(rows: string[][]): { headerRow: number; mapping: (I
   return { headerRow: best.headerRow, mapping: best.mapping };
 }
 
+/**
+ * Nettoie une cellule : caractères invisibles (marques de sens LRM/RLM, BOM, espaces de largeur nulle…)
+ * que certains exports ou tableurs ajoutent, espaces insécables, chiffres « pleine largeur », guillemets ou apostrophe d'Excel.
+ */
+export function cleanCell(v: string): string {
+  return v
+    .normalize("NFKC")
+    .replace(/[\u00a0\u202f\u2007]/g, " ")
+    .replace(/\p{Cf}/gu, "")
+    .replace(/^['"‘’“”]+|['"‘’“”]+$/g, "")
+    .trim();
+}
+
 export function parseDate(v: string): string | null {
-  const s = v.trim();
+  const s = cleanCell(v);
   let m: RegExpMatchArray | null;
-  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return iso(+m[1], +m[2], +m[3]);
-  if ((m = s.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})/))) {
+  if ((m = s.match(/(?:^|\D)(\d{4})-(\d{1,2})-(\d{1,2})(?!\d)/))) return iso(+m[1], +m[2], +m[3]);
+  if ((m = s.match(/(?:^|\D)(\d{1,2})\s*[/.\-]\s*(\d{1,2})\s*[/.\-]\s*(\d{4}|\d{2})(?!\d)/))) {
     const y = m[3].length === 2 ? 2000 + +m[3] - (+m[3] > 50 ? 100 : 0) : +m[3];
     return iso(y, +m[2], +m[1]);
   }
