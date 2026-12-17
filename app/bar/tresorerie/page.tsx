@@ -10,6 +10,9 @@ import { BAR_SECTIONS, type BarMonthSummary } from "@/lib/types";
 import { barMonth, lineTotal, loadBarData, unpaidPastMonths } from "@/lib/bar";
 import { setPaid } from "../actions";
 import { AddProductForm, ProductRow } from "./ProductsEditor";
+import { LowStockAlert } from "@/components/LowStockAlert";
+import { isLowStock, lowStockProducts, lowThreshold, productIcon } from "@/lib/barStock";
+import { setStock } from "../actions";
 
 export const metadata: Metadata = { title: "Gestion du bar" };
 export const dynamic = "force-dynamic";
@@ -18,6 +21,7 @@ const TABS = [
   { key: "tableau", label: "Tableau de bord", icon: "📊" },
   { key: "ardoises", label: "Ardoises du mois", icon: "🧾" },
   { key: "impayes", label: "À relancer", icon: "⏳" },
+  { key: "stock", label: "Stock", icon: "📦" },
   { key: "carte", label: "Carte et prix", icon: "🍺" },
 ] as const;
 
@@ -32,6 +36,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   // 2 ans d'historique suffisent pour le tableau de bord et les relances (l'export Excel lit tout)
   const data = await loadBarData(supabase, shiftMonth(current, -24));
   const unpaid = unpaidPastMonths(data, current);
+  const low = lowStockProducts(data.products);
 
   return (
     <>
@@ -44,6 +49,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         <Link href="/bar" className="btn-secondary text-sm">Voir le bar côté membre</Link>
       </div>
 
+      {/* Alerte rouge : articles à réapprovisionner (visible dans tous les onglets) */}
+      {tab !== "stock" && <LowStockAlert products={data.products} />}
+
       <nav className="mb-6 flex flex-wrap gap-2" aria-label="Sections">
         {TABS.map((t) => (
           <Link
@@ -53,6 +61,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
             className={`pill text-sm ${tab === t.key ? "bg-navy-2 text-white" : "bg-white text-navy-2"}`}
           >
             <span aria-hidden>{t.icon}</span> {t.label}
+            {t.key === "stock" && low.length > 0 && (
+              <span className={`ml-1 rounded-full px-1.5 text-xs ${tab === t.key ? "bg-white/25" : "bg-danger text-white"}`}>{low.length}</span>
+            )}
             {t.key === "impayes" && unpaid.length > 0 && (
               <span className={`ml-1 rounded-full px-1.5 text-xs ${tab === t.key ? "bg-white/25" : "bg-wait-soft text-wait"}`}>
                 {new Set(unpaid.map((u) => u.user_id)).size}
@@ -65,8 +76,92 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
       {tab === "tableau" && <Dashboard data={data} unpaid={unpaid} current={current} />}
       {tab === "ardoises" && <Slates month={isMonthKey(sp.mois) ? sp.mois : current} />}
       {tab === "impayes" && <Unpaid data={data} unpaid={unpaid} />}
+      {tab === "stock" && <Stock data={data} />}
       {tab === "carte" && <Menu data={data} current={current} />}
     </>
+  );
+}
+
+// ── Stock ──────────────────────────────────────────────────────────────────────
+function Stock({ data }: { data: Data }) {
+  const active = data.products.filter((p) => p.active);
+  const tracked = active.filter((p) => p.stock != null).length;
+  return (
+    <div className="space-y-5">
+      <LowStockAlert products={data.products} />
+      <p className="text-sm text-muted">
+        Chaque consommation notée par un membre diminue le stock ; une consommation annulée le remet. Une alerte rouge apparaît quand
+        il reste 20 % (arrondi) de la quantité atteinte au dernier réapprovisionnement. {tracked}/{active.length} article
+        {active.length > 1 ? "s" : ""} suivi{tracked > 1 ? "s" : ""}.
+      </p>
+      {BAR_SECTIONS.map((s) => {
+        const list = active.filter((p) => (p.category ?? "boissons") === s.key);
+        if (!list.length) return null;
+        return (
+          <section key={s.key} className="card overflow-hidden">
+            <h2 className="border-b border-line px-4 py-3 font-bold text-navy-2">{s.label}</h2>
+            <ul className="divide-y divide-line">
+              {list.map((p) => {
+                const low = isLowStock(p);
+                const full = p.stock_full ?? 0;
+                const pct = p.stock == null || !full ? 0 : Math.min(100, Math.round((p.stock / full) * 100));
+                return (
+                  <li key={p.id} className={`px-4 py-3 ${low ? "bg-danger-soft" : ""}`}>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="text-xl" aria-hidden>
+                        {productIcon(p)}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="font-semibold text-ink">{p.name}</p>
+                        {p.stock == null ? (
+                          <p className="text-xs text-muted">Stock non suivi</p>
+                        ) : (
+                          <div className="mt-1 flex items-center gap-2">
+                            <div className="h-2 w-32 overflow-hidden rounded-full bg-line sm:w-48">
+                              <div className={`h-full rounded-full ${low ? "bg-danger" : "bg-ok"}`} style={{ width: `${pct}%` }} />
+                            </div>
+                            <span className={`text-sm font-bold tabular-nums ${low ? "text-danger" : "text-ink"}`}>
+                              {p.stock}
+                              {full ? <span className="font-normal text-muted"> / {full}</span> : null}
+                            </span>
+                            {low && <span className="text-xs font-semibold text-danger">{p.stock === 0 ? "Épuisé" : "À réapprovisionner"}</span>}
+                          </div>
+                        )}
+                        {p.stock != null && full > 0 && <p className="mt-0.5 text-[11px] text-muted">Alerte à {lowThreshold(p)} ou moins</p>}
+                      </div>
+                      <form action={setStock.bind(null, p.id, "ajout")} className="flex items-center gap-1.5">
+                        <input name="qty" type="number" min={1} max={100000} required placeholder="+ qté" aria-label={`Quantité ajoutée pour ${p.name}`} className="field w-20 py-1.5 text-right" />
+                        <SubmitButton pending="…" className="btn-primary px-3 py-1.5 text-sm">
+                          Réapprovisionner
+                        </SubmitButton>
+                      </form>
+                      <details className="basis-full sm:basis-auto">
+                        <summary className="cursor-pointer text-xs text-sky hover:underline">Inventaire…</summary>
+                        <div className="mt-2 flex flex-wrap items-center gap-2">
+                          <form action={setStock.bind(null, p.id, "inventaire")} className="flex items-center gap-1.5">
+                            <input name="qty" type="number" min={0} max={100000} required placeholder="compté" aria-label={`Stock compté pour ${p.name}`} className="field w-20 py-1.5 text-right" />
+                            <SubmitButton pending="…" className="btn-secondary px-3 py-1.5 text-sm">
+                              Corriger
+                            </SubmitButton>
+                          </form>
+                          {p.stock != null && (
+                            <form action={setStock.bind(null, p.id, "aucun")}>
+                              <SubmitButton pending="…" confirm={`Ne plus suivre le stock de « ${p.name} » ?`} className="text-xs text-muted hover:text-danger">
+                                Ne plus suivre
+                              </SubmitButton>
+                            </form>
+                          )}
+                        </div>
+                      </details>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
   );
 }
 

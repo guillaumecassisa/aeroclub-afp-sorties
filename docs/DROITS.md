@@ -99,7 +99,7 @@ Le bar de tous les membres est réservé au trésorier et aux administrateurs (m
 | Noter ses consommations, voir son ardoise | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Annuler sa consommation | 30 min | 30 min | ✓ (mois non réglé) | 30 min | 30 min | 30 min |
 | Noter une consommation pour un autre membre | — | — | ✓ | — | — | — |
-| Gestion du bar : tableau de bord, ardoises, relances, carte et prix, export Excel | — | — | ✓ | — | — | ✓ |
+| Gestion du bar : tableau de bord, ardoises, relances, stock (réapprovisionnement, inventaire, alertes), carte et prix, export Excel | — | — | ✓ | — | — | ✓ |
 | Statistiques (chiffre d'affaires) | — | — | ✓ | — | — | ✓ |
 | Commander au shop, voir ses commandes | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Annuler sa commande tant qu'elle est en attente | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

@@ -61,6 +61,7 @@ migration-50-supprimer-evenement.sql
 migration-51-admin-tous-acces.sql
 migration-52-frequentation.sql
 migration-53-desactiver-membre.sql
+migration-54-bar-stock.sql
 "
 LAST=$(echo "$MIGRATIONS" | grep . | tail -1 | sed 's/migration-\([0-9]*\).*/\1/')
 

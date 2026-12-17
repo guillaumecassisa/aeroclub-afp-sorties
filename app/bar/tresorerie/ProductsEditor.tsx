@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import { FormMessage, SubmitButton, keepValues } from "@/components/ui";
 import type { BarProduct } from "@/lib/types";
 import { addProduct, saveProduct, toggleProduct } from "../actions";
+import { productIcon } from "@/lib/barStock";
 
 const toEuroInput = (c: number) => (c / 100).toFixed(2).replace(".", ",");
 const euros = (c: number) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(c / 100);
@@ -34,6 +35,15 @@ function SectionSelect({ defaultValue }: { defaultValue?: string }) {
   );
 }
 
+function AlcoholCheck({ defaultChecked }: { defaultChecked?: boolean }) {
+  return (
+    <label className="flex items-center gap-1.5 text-sm text-ink" title="Pictogramme 🍺 sur la carte (sinon 🥤)">
+      <input type="checkbox" name="alcoholic" defaultChecked={defaultChecked} className="h-4 w-4 accent-navy-2" />
+      🍺 Alcoolisée
+    </label>
+  );
+}
+
 /** Un produit de la carte : affichage simple, « Modifier » ouvre la ligne, « Retirer » l'enlève de la carte. */
 export function ProductRow({ product, sold }: { product: BarProduct; sold?: number }) {
   const [editing, setEditing] = useState(false);
@@ -43,7 +53,9 @@ export function ProductRow({ product, sold }: { product: BarProduct; sold?: numb
     return (
       <li className="flex flex-wrap items-center gap-3 px-4 py-2.5">
         <div className="min-w-0 flex-1">
-          <p className={`font-semibold ${product.active ? "text-ink" : "text-muted line-through"}`}>{product.name}</p>
+          <p className={`font-semibold ${product.active ? "text-ink" : "text-muted line-through"}`}>
+            <span aria-hidden>{productIcon(product)}</span> {product.name}
+          </p>
           {sold !== undefined && <p className="text-xs text-muted">{sold} vendu{sold > 1 ? "s" : ""} ce mois-ci</p>}
         </div>
         <span className="text-lg font-bold text-navy-2">{euros(product.price_cents)}</span>
@@ -76,6 +88,7 @@ export function ProductRow({ product, sold }: { product: BarProduct; sold?: numb
       >
         <input name="name" defaultValue={product.name} aria-label="Nom" className="field w-44 py-1.5" required />
         <SectionSelect defaultValue={product.category} />
+        <AlcoholCheck defaultChecked={!!product.alcoholic} />
         <PriceInput defaultValue={toEuroInput(product.price_cents)} />
         <SubmitButton busy={busy} className="btn-primary py-1.5" pending="…">
           Enregistrer
@@ -97,6 +110,7 @@ export function AddProductForm() {
       <div className="flex flex-wrap items-center gap-2">
         <input name="name" placeholder="Nom (ex. Jus d'orange)" aria-label="Nom" className="field w-56 py-1.5" required />
         <SectionSelect />
+        <AlcoholCheck />
         <PriceInput placeholder="1,50" />
         <SubmitButton busy={busy} className="btn-primary py-1.5" pending="…">
           + Ajouter à la carte

@@ -1,4 +1,6 @@
 import { SHOP_ENABLED } from "@/lib/features";
+import { lowStockProducts } from "@/lib/barStock";
+import type { BarProduct } from "@/lib/types";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -42,7 +44,11 @@ export default async function Page() {
     });
   }
   const money: Tile[] = [];
-  if (isTreasurer(me)) money.push({ href: "/bar/tresorerie", icon: "🍺", title: "Gestion du bar", text: "Tableau de bord, ardoises, relances, carte et prix, export Excel." });
+  if (isTreasurer(me)) {
+    const { data: prods } = await (await createClient()).from("bar_products").select("*").eq("active", true);
+    const lowStock = lowStockProducts((prods ?? []) as BarProduct[]).length;
+    money.push({ href: "/bar/tresorerie", icon: "🍺", title: "Gestion du bar", text: "Tableau de bord, ardoises, relances, stock, carte et prix, export Excel.", badge: lowStock });
+  }
   if (admin && SHOP_ENABLED) money.push({ href: "/shop/admin", icon: "🛍️", title: "Shop (gestion)", text: "Articles, commandes, livraisons." });
   if (admin || isTreasurer(me)) money.push({ href: "/stats", icon: "📊", title: "Statistiques", text: SHOP_ENABLED ? "Chiffre d'affaires du bar et du shop." : "Chiffre d'affaires du bar." });
   if (money.length) tiles.push({ section: SHOP_ENABLED ? "Bar et shop" : "Bar", items: money });

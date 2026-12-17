@@ -98,3 +98,4 @@ Secrets GitHub (sauvegarde nocturne uniquement, jamais dans Vercel) : `SUPABASE_
 | 51 | Les administrateurs ont accès à tous les espaces, y compris la gestion du bar |
 | 52 | Fréquentation : pages vues et temps passé, statistiques pour les administrateurs (Gestion → Fréquentation) |
 | 53 | Désactiver / réactiver un membre (cotisation…) : retour à la page d'attente, rôle et fonctions rendus à la réactivation |
+| 54 | Bar : stock par article (diminue à chaque consommation, alerte rouge à 20 %), boissons alcoolisées repérées (🍺 / 🥤) |

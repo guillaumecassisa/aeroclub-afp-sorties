@@ -71,7 +71,11 @@ export async function saveProduct(id: string, _: FormState, formData: FormData):
   if (!name) return { error: "Nom obligatoire." };
   if (price === null) return { error: "Prix invalide." };
   const supabase = await createClient();
-  const { error } = await supabase.from("bar_products").update({ name, price_cents: price, category, ...(active === undefined ? {} : { active }) }).eq("id", id);
+  const alcoholic = category === "boissons" && formData.get("alcoholic") === "on";
+  const { error } = await supabase
+    .from("bar_products")
+    .update({ name, price_cents: price, category, alcoholic, ...(active === undefined ? {} : { active }) })
+    .eq("id", id);
   if (error) return { error: error.message };
   revalidatePath("/bar");
   revalidatePath("/bar/tresorerie");
@@ -92,9 +96,29 @@ export async function addProduct(_: FormState, formData: FormData): Promise<Form
     .order("position", { ascending: false })
     .limit(1);
   const position = ((last?.[0]?.position as number | undefined) ?? 0) + 1;
-  const { error } = await supabase.from("bar_products").insert({ name, price_cents: price, position, category });
+  const alcoholic = category === "boissons" && formData.get("alcoholic") === "on";
+  const { error } = await supabase.from("bar_products").insert({ name, price_cents: price, position, category, alcoholic });
   if (error) return { error: error.message };
   revalidatePath("/bar");
   revalidatePath("/bar/tresorerie");
   return { ok: `${name} ajouté à la carte.` };
+}
+
+/** Stock d'un article : réapprovisionner (+n), corriger après inventaire (= n) ou ne plus suivre */
+export async function setStock(id: string, mode: "ajout" | "inventaire" | "aucun", formData: FormData) {
+  await requireTreasurer();
+  const qty = Math.round(Number(String(formData.get("qty") ?? "0").replace(",", ".")) || 0);
+  const path = "/bar/tresorerie?onglet=stock";
+  if (mode !== "aucun" && (qty < 0 || (mode === "ajout" && qty < 1))) back(path, "erreur", "Quantité invalide.");
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("bar_set_stock", { p_product: id, p_mode: mode, p_qty: qty });
+  revalidatePath("/bar");
+  revalidatePath("/bar/tresorerie");
+  if (error) {
+    const msg = /bar_set_stock|schema cache/i.test(error.message)
+      ? "Le stock n'est pas encore installé dans la base : exécute la mise à jour n°54 dans Supabase."
+      : error.message;
+    back(path, "erreur", msg);
+  }
+  back(path, "ok", mode === "ajout" ? `Stock réapprovisionné (+${qty}).` : mode === "inventaire" ? `Stock corrigé : ${qty}.` : "Stock non suivi.");
 }

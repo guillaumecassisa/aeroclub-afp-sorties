@@ -8,6 +8,8 @@ import { Banner } from "@/components/Banner";
 import { SubmitButton } from "@/components/ui";
 import { BAR_SECTIONS, type BarConsumption, type BarProduct } from "@/lib/types";
 import { addConsumption, cancelConsumption } from "./actions";
+import { productIcon } from "@/lib/barStock";
+import { LowStockAlert } from "@/components/LowStockAlert";
 
 export const metadata: Metadata = { title: "Bar" };
 
@@ -65,6 +67,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         )}
       </div>
 
+      {/* Trésorier / admins : articles à réapprovisionner */}
+      {isTreasurer(me) && <LowStockAlert products={products} />}
+
       {/* Carte */}
       {products.length === 0 ? (
         <div className="card p-8 text-center text-muted">La carte est vide pour le moment.</div>
@@ -81,7 +86,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
                   {section.items.map((p) => (
                     <form key={p.id} action={addConsumption.bind(null, p.id, p.name)} className="card flex flex-col p-4">
                       <span aria-hidden className="text-3xl leading-none">
-                        {productIcon(p.name, p.category)}
+                        {productIcon(p)}
                       </span>
                       <p className="mt-2 text-lg font-bold text-navy-2">{p.name}</p>
                       <p className="text-2xl font-bold tracking-tight text-ink">{euros(p.price_cents)}</p>
@@ -178,13 +183,3 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   );
 }
 
-/** Pictogramme d'un produit de la carte, d'après son nom. */
-function productIcon(name: string, category?: string) {
-  const n = name.toLowerCase();
-  if (/caf[eé]|th[eé]|infusion|chocolat chaud/.test(n)) return "☕";
-  if (/glace|esquimau|cornet/.test(n)) return "🍦";
-  if (/coca|ice tea|soda|orangina|schweppes|limonade|jus|sprite|fanta/.test(n)) return "🥤";
-  if (/^eau|perrier|badoit/.test(n)) return "💧";
-  if (category === "snacks") return "🍫";
-  return "🍺";
-}

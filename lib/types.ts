@@ -154,6 +154,12 @@ export type BarProduct = {
   active: boolean;
   position: number;
   category?: "boissons" | "snacks";
+  /** Boisson alcoolisée (bières…) : pictogramme différent */
+  alcoholic?: boolean;
+  /** Stock restant (null : pas de suivi) et niveau après le dernier réapprovisionnement */
+  stock?: number | null;
+  stock_full?: number | null;
+  stock_updated_at?: string | null;
 };
 
 export const BAR_SECTIONS = [
